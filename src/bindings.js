@@ -252,8 +252,10 @@ function applyBindingValue(el, spec, rawValue) {
     }
     case 'show': {
       const shouldHide = !val;
-      if (el.hidden !== shouldHide) {
-        el.hidden = shouldHide;
+      if (shouldHide) {
+        if (!el.hasAttribute('hidden')) el.setAttribute('hidden', '');
+      } else if (el.hasAttribute('hidden')) {
+        el.removeAttribute('hidden');
       }
       break;
     }

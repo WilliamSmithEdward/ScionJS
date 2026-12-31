@@ -96,6 +96,12 @@ const LockConsole = defineComponent({
     const isFaroe = computed(() => activeBuoy.value === 'faroe');
     const isDogger = computed(() => activeBuoy.value === 'dogger');
 
+    // Pure SVG geometry attributes for the hydraulic lock schematic
+    const waterHeight = computed(() => Math.round(24 + (levelPct.value / 100) * 40));
+    const waterY = computed(() => 88 - waterHeight.value);
+    const lowerGateY = computed(() => (lowerOpen.value ? -52 : 16));
+    const upperGateY = computed(() => (upperOpen.value ? -52 : 16));
+
     return {
       state: {
         levelPct,
@@ -119,6 +125,10 @@ const LockConsole = defineComponent({
         isSkagerrak,
         isFaroe,
         isDogger,
+        waterHeight,
+        waterY,
+        lowerGateY,
+        upperGateY,
       },
       actions: {
         toggleLowerGate() {

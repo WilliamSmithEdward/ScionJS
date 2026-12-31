@@ -218,6 +218,17 @@ const SpecimenShowcase = defineComponent({
     const filterDark = computed(() => polarityFilter.value === 'dark');
     const countLabel = computed(() => `${visibleApps.value.length} of 10 sub-apps`);
 
+    const isAtelier = computed(() => selected.value.id === 'atelier');
+    const isDispatch = computed(() => selected.value.id === 'dispatch');
+    const isApothecary = computed(() => selected.value.id === 'apothecary');
+    const isLoom = computed(() => selected.value.id === 'loom');
+    const isExchange = computed(() => selected.value.id === 'exchange');
+    const isDarkroom = computed(() => selected.value.id === 'darkroom');
+    const isHarbor = computed(() => selected.value.id === 'harbor');
+    const isFolio = computed(() => selected.value.id === 'folio');
+    const isFoundry = computed(() => selected.value.id === 'foundry');
+    const isTerra = computed(() => selected.value.id === 'terra');
+
     return {
       state: {
         visibleApps,
@@ -226,6 +237,16 @@ const SpecimenShowcase = defineComponent({
         filterLight,
         filterDark,
         countLabel,
+        isAtelier,
+        isDispatch,
+        isApothecary,
+        isLoom,
+        isExchange,
+        isDarkroom,
+        isHarbor,
+        isFolio,
+        isFoundry,
+        isTerra,
       },
       actions: {
         setFilter(_ev, { args }) {

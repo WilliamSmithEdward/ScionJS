@@ -1,14 +1,16 @@
+// TERRA: Seismic & Geothermal Field Observatory
 @import "starfall:ui";
 
 @theme dark {
-  $color.bg: #151413;
-  $color.surface: #1f1d1b;
-  $color.surface-2: #292623;
-  $color.surface-3: #34302c;
+  $color.bg: #121110;
+  $color.surface: #1c1a18;
+  $color.surface-2: #262320;
+  $color.surface-3: #322e2a;
   $color.fg: #eceae1;
-  $color.muted: #b0aca0;
+  $color.muted: #b3afa3;
   $color.subtle: #858074;
-  $color.border: #3f3b35;
+  $color.border: #3d3933;
+  $color.border-strong: #575148;
   $color.primary: #eab308;
   $color.on-primary: #1a1504;
   $color.accent: #f97316;
@@ -21,53 +23,91 @@
 @template terra-shell {
   @block layout {
     min-height: 100vh;
-    background: radial-gradient(ellipse 75% 50% at 80% 0%, #2a2117 0%, $color.bg 65%);
+    background-color: $color.bg;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 82% 0%, rgba(249, 115, 22, 0.14), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 12% 100%, rgba(234, 179, 8, 0.08), transparent 58%),
+      repeating-radial-gradient(
+        circle at 82% 12%,
+        rgba(234, 179, 8, 0.04) 0px,
+        rgba(234, 179, 8, 0.04) 1px,
+        transparent 1px,
+        transparent 28px
+      );
     color: $color.fg;
     font-family: $font.sans;
+  }
+}
+
+@template terra-header {
+  @block surface {
+    background: $color.surface | alpha(94%);
+    border-bottom: 1px solid $color.border-strong;
+    box-shadow: inset 0 3px 0 $color.primary;
   }
 }
 
 @template basalt-card {
   @block surface {
     background: $color.surface;
-    border: 1px solid $color.border;
-    border-radius: 0.45rem;
+    border: 1px solid $color.border-strong;
+    border-radius: 0.4rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 18px 40px -28px rgba(0, 0, 0, 0.85);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
   }
 
   @variant elevated {
     border-color: $color.accent;
-    background: linear-gradient(180deg, #2b2119 0%, $color.surface 100%);
+    background: linear-gradient(180deg, #2d2017 0%, $color.surface 100%);
+    box-shadow:
+      inset 0 0 0 1px ($color.accent | alpha(40%)),
+      0 0 28px -12px ($color.accent | alpha(55%));
   }
 }
 
 @template terra-btn extends ui-btn {
   @block layout {
     @parent;
-    --sf-btn-radius: 0.3rem;
+    --sf-btn-radius: 0.25rem;
   }
 
   @block surface {
     @parent;
     font-family: $font.mono;
     font-weight: 600;
+    transition: background-color 130ms ease, border-color 130ms ease;
   }
 
   @variant sulfur {
     background: $color.primary;
     color: $color.on-primary;
     border-color: $color.primary;
+
+    &:hover {
+      background: $color.primary | lighten(8%);
+    }
   }
 
   @variant magma {
     background: $color.accent;
     color: $color.on-accent;
     border-color: $color.accent;
+
+    &:hover {
+      background: $color.accent | lighten(7%);
+    }
   }
 
   @variant basalt {
     background: $color.surface-2;
     color: $color.fg;
-    border: 1px solid $color.border;
+    border: 1px solid $color.border-strong;
+
+    &:hover {
+      border-color: $color.primary;
+    }
 
     &:is([aria-pressed="true"], [data-pressed="true"]) {
       background: $color.primary;
@@ -80,11 +120,16 @@
 @template seismo-svg {
   @block layout {
     width: 100%;
-    height: 3.5rem;
+    height: 4rem;
     display: block;
-    background: #121110;
-    border: 1px solid $color.border;
+    background-color: #0e0d0c;
+    background-image:
+      linear-gradient(to right, rgba(234, 179, 8, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(234, 179, 8, 0.08) 1px, transparent 1px);
+    background-size: 20px 12px;
+    border: 1px solid $color.border-strong;
     border-radius: 0.25rem;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.72);
   }
 }
 
@@ -92,8 +137,9 @@
   @block layout {
     @apply inline-flex center px:2 py:0.5 mono text:xs font:bold border;
     border-radius: 0.2rem;
-    border-color: $color.border;
+    border-color: $color.border-strong;
     background: $color.surface-2;
+    font-variant-numeric: tabular-nums;
   }
 
   &[data-band="high"] {
@@ -113,8 +159,28 @@
     @parent;
     background: $color.surface;
     color: $color.fg;
-    border: 1px solid $color.border;
+    border: 1px solid $color.border-strong;
+    box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.85);
     width: min(94vw, 54rem);
     max-width: 54rem;
+  }
+}
+
+@layer sf.reset {
+  input[type="range"] {
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: $color.surface-3;
+    border: 1px solid $color.border-strong;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: $color.primary;
+    border: 2px solid #121110;
   }
 }

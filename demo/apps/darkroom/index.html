@@ -13,7 +13,7 @@
     />
   </head>
   <body data-sf="darkroom-shell">
-    <header data-sf="border-b bg:surface" data-sc="safelight-bar">
+    <header data-sf="darkroom-header" data-sc="safelight-bar">
       <div data-sf="row wrap between center gap:3 max-w:7xl mx:auto px:4 @md:px:8 py:3.5">
         <div data-sf="row center gap:3">
           <a href="../../index.html" data-sf="darkroom-btn matte xs | no-underline">&larr; ScionJS</a>
@@ -137,7 +137,7 @@
               <span data-sf="mono text:xs text:primary font:bold">BESELER 23C ENLARGER</span>
               <h2 data-sf="m:0 text:lg font:bold" data-sc-bind="text=activeFrame.subject"></h2>
             </div>
-            <span data-sf="mono text:sm text:primary font:bold" data-sc-bind="text=computedSeconds"></span>
+            <span data-sf="enlarger-led" data-sc-bind="text=computedSeconds"></span>
           </div>
 
           <div data-sf="col gap:3">

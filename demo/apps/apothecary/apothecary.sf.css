@@ -1,17 +1,19 @@
+// APOTHECARY: Viennese Perfumery & Accord Organ
 @import "starfall:ui";
 
 @theme dark {
-  $color.bg: #181015;
-  $color.surface: #23181f;
-  $color.surface-2: #2f202a;
-  $color.surface-3: #3b2935;
-  $color.fg: #f4ebe2;
-  $color.muted: #c2b0a4;
-  $color.subtle: #99857a;
-  $color.border: #4b3542;
-  $color.primary: #df9e43;
-  $color.on-primary: #1d1308;
-  $color.accent: #d98296;
+  $color.bg: #150e13;
+  $color.surface: #21161d;
+  $color.surface-2: #2d1f28;
+  $color.surface-3: #3a2733;
+  $color.fg: #f5ece3;
+  $color.muted: #c6b3a7;
+  $color.subtle: #9e897e;
+  $color.border: #4d3644;
+  $color.border-strong: #6c4d5f;
+  $color.primary: #e0a045;
+  $color.on-primary: #1c1207;
+  $color.accent: #dc869a;
   $color.on-accent: #240f15;
   $color.danger: #ef6363;
   $font.sans: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -21,30 +23,66 @@
 @template apoth-shell {
   @block layout {
     min-height: 100vh;
-    background: radial-gradient(ellipse 80% 55% at 50% 0%, #2d1b25 0%, $color.bg 65%);
+    background-color: $color.bg;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 22% 0%, rgba(224, 160, 69, 0.14), transparent 62%),
+      radial-gradient(ellipse 65% 45% at 84% 12%, rgba(220, 134, 154, 0.11), transparent 60%),
+      radial-gradient(circle at 50% 100%, #241620 0%, $color.bg 65%);
     color: $color.fg;
     font-family: $font.sans;
+  }
+}
+
+@template apoth-header {
+  @block surface {
+    background: $color.surface | alpha(92%);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid $color.border-strong;
+    box-shadow: inset 0 -1px 0 ($color.primary | alpha(25%));
   }
 }
 
 @template apoth-serif {
   @block typography {
     font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
     letter-spacing: -0.015em;
   }
 }
 
 @template bottle-card {
   @block surface {
-    background: $color.surface;
-    border: 1px solid $color.border;
-    border-radius: 1.15rem 1.15rem 0.65rem 0.65rem;
-    box-shadow: inset 0 1px 0 ($color.primary | alpha(22%));
+    background: linear-gradient(180deg, #271a22 0%, $color.surface 100%);
+    border: 1px solid $color.border-strong;
+    border-radius: 1.35rem 1.35rem 0.6rem 0.6rem;
+    box-shadow:
+      inset 0 1px 0 ($color.primary | alpha(30%)),
+      inset 0 0 0 4px rgba(21, 14, 19, 0.45),
+      0 20px 42px -28px rgba(0, 0, 0, 0.8);
   }
 
   @variant amber {
-    border-color: $color.primary | alpha(65%);
-    background: linear-gradient(180deg, #2d1f24 0%, $color.surface 100%);
+    border-color: $color.primary | alpha(72%);
+    background:
+      radial-gradient(ellipse 85% 45% at 50% 0%, rgba(224, 160, 69, 0.16), transparent 68%),
+      linear-gradient(180deg, #312126 0%, $color.surface 100%);
+    box-shadow:
+      inset 0 1px 0 ($color.primary | alpha(55%)),
+      0 24px 48px -28px rgba(224, 160, 69, 0.25);
+  }
+}
+
+@template vial-cell {
+  @block surface {
+    @apply col gap:2.5 p:3.5 radius:lg border transition;
+    background: $color.surface-2 | alpha(75%);
+    border-color: $color.border;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  &:hover {
+    border-color: $color.primary | alpha(60%);
+    background: $color.surface-2;
   }
 }
 
@@ -57,18 +95,27 @@
   @block surface {
     @parent;
     font-weight: 600;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
   }
 
   @variant resin {
-    background: $color.primary;
+    background: linear-gradient(180deg, #eab15b 0%, #d18d32 100%);
     color: $color.on-primary;
-    border-color: $color.primary;
+    border-color: #eab15b;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
   }
 
   @variant smoked {
     background: $color.surface-2;
     color: $color.fg;
-    border: 1px solid $color.border;
+    border: 1px solid $color.border-strong;
+
+    &:hover {
+      border-color: $color.primary;
+    }
 
     &:is([aria-pressed="true"], [data-pressed="true"]) {
       background: $color.primary;
@@ -87,19 +134,19 @@
   }
 
   &[data-tier="top"] {
-    background: #362614;
+    background: #382712;
     border-color: #f3c46b;
-    color: #f7d99a;
+    color: #fae0a8;
   }
   &[data-tier="heart"] {
-    background: #3a1a26;
+    background: #3d1927;
     border-color: #d98296;
-    color: #f5c6d1;
+    color: #f7ccd6;
   }
   &[data-tier="base"] {
-    background: #332318;
-    border-color: #a67c52;
-    color: #e6c6a5;
+    background: #342317;
+    border-color: #b4885c;
+    color: #ebd0b2;
   }
 }
 
@@ -108,7 +155,8 @@
     @parent;
     background: $color.surface;
     color: $color.fg;
-    border: 1px solid $color.border;
+    border: 1px solid $color.primary | alpha(60%);
+    box-shadow: 0 30px 66px -18px rgba(0, 0, 0, 0.85);
     width: min(94vw, 54rem);
     max-width: 54rem;
   }

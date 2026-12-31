@@ -1,9 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="#1b664f"/>
-  <rect x="8" y="8" width="48" height="48" rx="10" stroke="#f6f2ea" stroke-opacity="0.28" stroke-width="1.5"/>
-  <path d="M22 48 V26 C22 20 26 16 32 16" stroke="#f6f2ea" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M22 36 L40 20" stroke="#e88966" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M39 20 C44 20 47 24 46 30 C41 31 37 27 39 20 Z" fill="#e88966"/>
-  <path d="M32 16 C32 12 36 10 40 12 C39 16 35 18 32 16 Z" fill="#9de3c8"/>
-  <circle cx="22" cy="36" r="4" fill="#f6f2ea"/>
+  <defs>
+    <linearGradient id="sc-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17382b" />
+      <stop offset="55%" stop-color="#0f241c" />
+      <stop offset="100%" stop-color="#0a1712" />
+    </linearGradient>
+    <linearGradient id="sc-ring" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#69d9ae" />
+      <stop offset="52%" stop-color="#2f9a74" />
+      <stop offset="100%" stop-color="#e88962" />
+    </linearGradient>
+    <linearGradient id="sc-shoot" x1="25" y1="40" x2="48" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e88962" />
+      <stop offset="100%" stop-color="#f6c58f" />
+    </linearGradient>
+    <linearGradient id="sc-leaf" x1="16" y1="12" x2="36" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9ff0cf" />
+      <stop offset="100%" stop-color="#3eb88c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Architectural Medallion Chassis -->
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#sc-bg)" stroke="url(#sc-ring)" stroke-width="2.2" />
+  <rect x="7.5" y="7.5" width="49" height="49" rx="11" stroke="#f6f2ea" stroke-opacity="0.12" stroke-width="1" />
+
+  <!-- Subtle Precision Registration Crosshair -->
+  <path d="M13 32 H16 M48 32 H51 M32 11 V14 M32 50 V53" stroke="#69d9ae" stroke-opacity="0.32" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- Rootstock Stem (HTML Tree) -->
+  <path d="M25 50 V27" stroke="#f6f2ea" stroke-width="4.2" stroke-linecap="round" />
+  <!-- Left Living Leaf Diamond on Rootstock -->
+  <path d="M25 26 C18 24 14 19 15 13 C21 13 26 18 25 26 Z" fill="url(#sc-leaf)" />
+
+  <!-- Grafted Scion Shoot (Copper-Gold Reactive Branch) -->
+  <path d="M25 38 L44 19" stroke="url(#sc-shoot)" stroke-width="4.2" stroke-linecap="round" />
+  <!-- Upper Right Faceted Scion Leaf -->
+  <path d="M44 19 C49 18 52 22 50 28 C44 29 40 24 44 19 Z" fill="url(#sc-shoot)" />
+  <!-- Secondary Crown Bud -->
+  <path d="M35 28 C34 21 37 15 43 13 C44 19 41 25 35 28 Z" fill="#f6f2ea" fill-opacity="0.92" />
+
+  <!-- Precision Graft Union Splice Jewel -->
+  <circle cx="25" cy="38" r="5.5" fill="#0f241c" stroke="#f6c58f" stroke-width="2" />
+  <circle cx="25" cy="38" r="2.2" fill="#69d9ae" />
 </svg>

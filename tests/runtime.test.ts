@@ -269,4 +269,32 @@ describe('ScionJS contracts, bindings, StarfallCSS token compat, and fragment sw
     expect(host.querySelector('span')?.textContent).toBe('284 °C');
     app.stop();
   });
+
+  it('toggles the hidden attribute cleanly with show= on SVG elements', () => {
+    const visible = signal(false);
+    const SvgToggle = defineComponent({
+      name: 'svg-toggle',
+      setup() {
+        return { state: { visible }, actions: {} };
+      },
+    });
+
+    const root = document.createElement('div');
+    const host = document.createElement('div');
+    host.setAttribute('data-sc', 'svg-toggle');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('data-sc-bind', 'show=visible');
+    host.append(svg);
+    root.append(host);
+    document.body.append(root);
+
+    const app = createApp({ components: [SvgToggle], root }).start();
+    expect(svg.hasAttribute('hidden')).toBe(true);
+
+    visible.value = true;
+    flush();
+    expect(svg.hasAttribute('hidden')).toBe(false);
+
+    app.stop();
+  });
 });

@@ -13,7 +13,7 @@
     />
   </head>
   <body data-sf="rail-shell">
-    <header data-sf="border-b bg:surface">
+    <header data-sf="rail-header">
       <div data-sf="row wrap between center gap:3 max-w:7xl mx:auto px:4 @md:px:8 py:3.5">
         <div data-sf="row center gap:3">
           <a href="../../index.html" data-sf="rail-btn slate xs | no-underline">&larr; ScionJS</a>
@@ -81,7 +81,7 @@
         <div data-sf="row wrap center gap:3">
           <input
             type="search"
-            placeholder="Filter station or train code (debounced 220ms)..."
+            placeholder="Filter station or train code..."
             aria-label="Filter departures"
             data-sf="ui-input | w:72 mono text:xs"
             data-sc-bind="value=query"
@@ -112,19 +112,28 @@
           <span data-sc-bind="text=boardSummary"></span>
         </div>
 
+        <div data-sf="board-columns" aria-hidden="true">
+          <span>DEP</span>
+          <span>SERVICE</span>
+          <span>DESTINATION</span>
+          <span>TRACK</span>
+          <span>STATUS</span>
+          <span>CONTROL</span>
+        </div>
+
         <div data-sc-list="visibleTrains" data-sc-key="id">
           <template>
             <article
               data-sf="train-row"
               data-sc-bind="token.data-sf.boarding=item.isBoarding; token.data-sf.delayed=item.isDelayed"
             >
-              <strong data-sf="text:primary" data-sc-bind="text=item.eta"></strong>
+              <strong data-sf="flap-digit" data-sc-bind="text=item.eta"></strong>
               <span data-sf="line-pill" data-sc-bind="text=item.service; attr.data-line=item.line"></span>
               <div data-sf="col gap:0.5 min-w:0">
                 <strong data-sf="font:sans text:sm truncate" data-sc-bind="text=item.destination"></strong>
                 <span data-sf="text:xs text:muted" data-sc-bind="text=item.code"></span>
               </div>
-              <span data-sf="text:center font:bold" data-sc-bind="text=item.platformLabel"></span>
+              <span data-sf="track-plaque" data-sc-bind="text=item.platformLabel"></span>
               <span data-sf="font:bold" data-sc-bind="text=item.status"></span>
               <div data-sf="row center gap:1.5">
                 <button type="button" data-sf="rail-btn slate xs" data-sc-on="click->swapPlatform">

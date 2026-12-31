@@ -13,10 +13,15 @@
     />
   </head>
   <body data-sf="apoth-shell">
-    <header data-sf="border-b bg:surface/90">
+    <header data-sf="apoth-header">
       <div data-sf="row wrap between center gap:3 max-w:7xl mx:auto px:4 @md:px:8 py:4">
         <div data-sf="row center gap:3">
           <a href="../../index.html" data-sf="apoth-btn smoked xs | no-underline">&larr; ScionJS</a>
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+            <rect x="14" y="4" width="8" height="4" rx="1" stroke="#e0a045" stroke-width="1.5" />
+            <path d="M15 8 V12 L8 18 V30 C8 31.5 9.2 32.5 10.8 32.5 H25.2 C26.8 32.5 28 31.5 28 30 V18 L21 12 V8" stroke="#e0a045" stroke-width="1.5" fill="#e0a045" fill-opacity="0.12" />
+            <circle cx="18" cy="22" r="2.5" fill="#dc869a" />
+          </svg>
           <div data-sf="col gap:0.5">
             <span data-sf="mono text:xs text:primary uppercase tracking:wider">03 · VIENNESE PERFUMERY ORGAN</span>
             <h1 data-sf="apoth-serif | m:0 text:2xl italic">APOTHECARY Accord Composer</h1>
@@ -108,7 +113,7 @@
           </div>
           <div data-sf="grid cols:1 @sm:cols:3 gap:2.5" data-sc-list="notes" data-sc-key="id">
             <template>
-              <div data-sf="col gap:2 p:3 radius:md bg:surface-2 border">
+              <div data-sf="vial-cell">
                 <div data-sf="row between center">
                   <strong data-sf="text:xs" data-sc-bind="text=item.name"></strong>
                   <span data-sf="mono text:xs text:primary" data-sc-bind="text=item.dropsLabel"></span>
@@ -137,7 +142,7 @@
           </div>
           <div data-sf="grid cols:1 @sm:cols:3 gap:2.5" data-sc-list="notes" data-sc-key="id">
             <template>
-              <div data-sf="col gap:2 p:3 radius:md bg:surface-2 border">
+              <div data-sf="vial-cell">
                 <div data-sf="row between center">
                   <strong data-sf="text:xs" data-sc-bind="text=item.name"></strong>
                   <span data-sf="mono text:xs text:primary" data-sc-bind="text=item.dropsLabel"></span>
@@ -166,7 +171,7 @@
           </div>
           <div data-sf="grid cols:1 @sm:cols:3 gap:2.5" data-sc-list="notes" data-sc-key="id">
             <template>
-              <div data-sf="col gap:2 p:3 radius:md bg:surface-2 border">
+              <div data-sf="vial-cell">
                 <div data-sf="row between center">
                   <strong data-sf="text:xs" data-sc-bind="text=item.name"></strong>
                   <span data-sf="mono text:xs text:primary" data-sc-bind="text=item.dropsLabel"></span>

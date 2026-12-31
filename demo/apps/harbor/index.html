@@ -14,6 +14,7 @@
   </head>
   <body data-sf="harbor-shell">
     <header data-sf="border-b bg:surface">
+      <div data-sf="signal-ribbon" aria-hidden="true"></div>
       <div data-sf="row wrap between center gap:3 max-w:7xl mx:auto px:4 @md:px:8 py:3.5">
         <div data-sf="row center gap:3">
           <a href="../../index.html" data-sf="harbor-btn steel xs | no-underline">&larr; ScionJS</a>
@@ -85,6 +86,19 @@
           </div>
           <span data-sf="mono text:xs text:accent font:bold" data-sc-bind="text=waterLevelLabel"></span>
         </div>
+
+        <!-- Live Hydraulic Canal Lock Cross-Section (Pure SVG attribute sync, zero inline styles) -->
+        <svg viewBox="0 0 360 96" data-sf="lock-schematic" aria-hidden="true">
+          <rect x="0" y="64" width="94" height="32" fill="#0ea5e9" fill-opacity="0.32" />
+          <rect x="266" y="24" width="94" height="72" fill="#38bdf8" fill-opacity="0.36" />
+          <rect x="102" width="156" fill="#38bdf8" fill-opacity="0.52" data-sc-bind="attr.y=waterY; attr.height=waterHeight" />
+          <rect x="94" width="8" height="72" fill="#f97316" data-sc-bind="attr.y=lowerGateY" />
+          <rect x="258" width="8" height="72" fill="#f97316" data-sc-bind="attr.y=upperGateY" />
+          <rect x="0" y="88" width="360" height="8" fill="#2c465b" />
+          <text x="14" y="18" fill="#9fb3c4" font-size="9" font-family="monospace">SEA 2.0m</text>
+          <text x="144" y="18" fill="#edf3f7" font-size="9" font-family="monospace">CHAMBER #2</text>
+          <text x="282" y="18" fill="#38bdf8" font-size="9" font-family="monospace">CANAL 10.0m</text>
+        </svg>
 
         <div data-sf="grid cols:1 @sm:cols:2 gap:4">
           <div data-sf="col gap:2.5 p:4 bg:surface-2 border">

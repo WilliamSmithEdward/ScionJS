@@ -1,3 +1,4 @@
+// DARKROOM: Analog 35mm Silver-Gelatin Print Lab
 @import "starfall:ui";
 
 @theme {
@@ -9,6 +10,7 @@
   $color.muted: #52525b;
   $color.subtle: #71717a;
   $color.border: #c8c5bc;
+  $color.border-strong: #a7a399;
   $color.primary: #be123c;
   $color.on-primary: #ffffff;
   $color.accent: #9a4106;
@@ -19,14 +21,15 @@
 }
 
 @theme dark {
-  $color.bg: #0a0708;
-  $color.surface: #140c0e;
-  $color.surface-2: #1f1114;
-  $color.surface-3: #2b161b;
+  $color.bg: #080506;
+  $color.surface: #130b0d;
+  $color.surface-2: #1e1014;
+  $color.surface-3: #2a151b;
   $color.fg: #f4e2d6;
   $color.muted: #c29d95;
   $color.subtle: #96716a;
   $color.border: #4a1f28;
+  $color.border-strong: #6d2937;
   $color.primary: #f43f5e;
   $color.on-primary: #140608;
   $color.accent: #f59e0b;
@@ -37,18 +40,44 @@
 @template darkroom-shell {
   @block layout {
     min-height: 100vh;
-    background: $color.bg;
+    background-color: $color.bg;
+    background-image:
+      radial-gradient(ellipse 80% 42% at 50% 0%, ($color.primary | alpha(16%)), transparent 62%);
     color: $color.fg;
     font-family: $font.sans;
     transition: background-color 220ms ease, color 220ms ease;
   }
 }
 
+@template darkroom-header {
+  @block surface {
+    background: $color.surface | alpha(94%);
+    border-bottom: 1px solid $color.border-strong;
+    box-shadow: inset 0 3px 0 $color.primary;
+  }
+}
+
 @template tray-card {
   @block surface {
     background: $color.surface;
-    border: 1px solid $color.border;
+    border: 1px solid $color.border-strong;
     border-radius: 0.35rem;
+    box-shadow:
+      inset 0 1px 0 ($color.primary | alpha(16%)),
+      0 18px 40px -26px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@template enlarger-led {
+  @block surface {
+    @apply inline-flex center px:3 py:1.5 mono text:base font:bold;
+    background: #140609;
+    color: #ff647f;
+    border: 1px solid #7a2234;
+    border-radius: 0.25rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 0 14px rgba(244, 63, 94, 0.28);
   }
 }
 
@@ -64,18 +93,27 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
+    transition: background-color 140ms ease, border-color 140ms ease;
   }
 
   @variant ruby {
     background: $color.primary;
     color: $color.on-primary;
     border-color: $color.primary;
+
+    &:hover {
+      background: $color.primary | lighten(7%);
+    }
   }
 
   @variant matte {
     background: $color.surface-2;
     color: $color.fg;
-    border: 1px solid $color.border;
+    border: 1px solid $color.border-strong;
+
+    &:hover {
+      border-color: $color.primary;
+    }
 
     &:is([aria-pressed="true"], [data-pressed="true"]) {
       background: $color.primary;
@@ -87,12 +125,36 @@
 
 @template film-frame {
   @block surface {
-    @apply col between gap:2 p:3.5 border cursor:pointer transition;
-    background: $color.surface-2;
-    border-color: $color.border;
-    border-top-style: dashed;
-    border-bottom-style: dashed;
+    @apply col between gap:2 px:3.5 py:5 border cursor:pointer transition relative;
+    background-color: $color.surface-2;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 6px,
+        ($color.border-strong | alpha(65%)) 6px,
+        ($color.border-strong | alpha(65%)) 14px,
+        transparent 14px,
+        transparent 22px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 6px,
+        ($color.border-strong | alpha(65%)) 6px,
+        ($color.border-strong | alpha(65%)) 14px,
+        transparent 14px,
+        transparent 22px
+      );
+    background-size: 100% 6px, 100% 6px;
+    background-position: top 4px left 0, bottom 4px left 0;
+    background-repeat: no-repeat;
+    border-color: $color.border-strong;
     border-radius: 0.2rem;
+  }
+
+  &:hover {
+    border-color: $color.primary;
   }
 
   @variant keeper {
@@ -101,7 +163,7 @@
   }
 
   @state selected {
-    background: $color.primary | alpha(16%);
+    background-color: $color.primary | alpha(15%);
     border-color: $color.primary;
   }
 }
@@ -109,8 +171,23 @@
 @template bath-meter {
   @block layout {
     width: 100%;
-    height: 0.75rem;
-    accent-color: $color.primary;
+    height: 0.85rem;
+    appearance: none;
+    border: 1px solid $color.border-strong;
+    border-radius: 0.2rem;
+    overflow: hidden;
+    background: $color.surface-2;
+  }
+
+  &::-webkit-progress-bar {
+    background: $color.surface-2;
+  }
+  &::-webkit-progress-value {
+    background: linear-gradient(90deg, $color.primary, $color.accent);
+    transition: width 140ms ease;
+  }
+  &::-moz-progress-bar {
+    background: linear-gradient(90deg, $color.primary, $color.accent);
   }
 }
 
@@ -119,8 +196,28 @@
     @parent;
     background: $color.surface;
     color: $color.fg;
-    border: 1px solid $color.border;
+    border: 1px solid $color.border-strong;
+    box-shadow: 0 28px 62px -18px rgba(0, 0, 0, 0.72);
     width: min(94vw, 54rem);
     max-width: 54rem;
+  }
+}
+
+@layer sf.reset {
+  input[type="range"] {
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: $color.surface-3;
+    border: 1px solid $color.border-strong;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: $color.primary;
+    border: 2px solid $color.surface;
   }
 }

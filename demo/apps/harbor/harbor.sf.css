@@ -1,14 +1,16 @@
+// HARBOR: North Atlantic Maritime Lock & Tide Ledger
 @import "starfall:ui";
 
 @theme dark {
-  $color.bg: #0f1922;
-  $color.surface: #162430;
-  $color.surface-2: #1d3040;
-  $color.surface-3: #263d51;
+  $color.bg: #0c151d;
+  $color.surface: #14212c;
+  $color.surface-2: #1b2d3c;
+  $color.surface-3: #243b4e;
   $color.fg: #edf3f7;
-  $color.muted: #9fb3c4;
+  $color.muted: #a0b4c5;
   $color.subtle: #7890a4;
-  $color.border: #2f485d;
+  $color.border: #2c465b;
+  $color.border-strong: #41637e;
   $color.primary: #f97316;
   $color.on-primary: #1a0d04;
   $color.accent: #38bdf8;
@@ -21,22 +23,60 @@
 @template harbor-shell {
   @block layout {
     min-height: 100vh;
-    background: linear-gradient(180deg, #13222e 0%, $color.bg 55%);
+    background-color: $color.bg;
+    background-image:
+      radial-gradient(ellipse 75% 42% at 80% 0%, rgba(56, 189, 248, 0.12), transparent 60%),
+      radial-gradient(ellipse 55% 35% at 15% 100%, rgba(249, 115, 22, 0.09), transparent 58%),
+      linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     color: $color.fg;
     font-family: $font.sans;
+  }
+}
+
+@template signal-ribbon {
+  @block layout {
+    height: 5px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      #f97316 0px,
+      #f97316 28px,
+      #edf3f7 28px,
+      #edf3f7 42px,
+      #38bdf8 42px,
+      #38bdf8 70px,
+      #14212c 70px,
+      #14212c 84px
+    );
   }
 }
 
 @template bulkhead-card {
   @block surface {
     background: $color.surface;
-    border: 1px solid $color.border;
-    border-top: 3px solid $color.border;
+    border: 1px solid $color.border-strong;
+    border-top: 3px solid $color.border-strong;
     border-radius: 0.35rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 18px 40px -28px rgba(0, 0, 0, 0.85);
   }
 
   @variant active-lock {
     border-top-color: $color.primary;
+  }
+}
+
+@template lock-schematic {
+  @block layout {
+    width: 100%;
+    height: 6.75rem;
+    display: block;
+    background: #0a1219;
+    border: 1px solid $color.border-strong;
+    border-radius: 0.25rem;
   }
 }
 
@@ -51,19 +91,28 @@
     font-family: $font.mono;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
+    transition: background-color 130ms ease, border-color 130ms ease;
   }
 
   @variant buoy {
     background: $color.primary;
     color: $color.on-primary;
     border-color: $color.primary;
+
+    &:hover {
+      background: $color.primary | lighten(7%);
+    }
   }
 
   @variant steel {
     background: $color.surface-2;
     color: $color.fg;
-    border: 1px solid $color.border;
+    border: 1px solid $color.border-strong;
+
+    &:hover {
+      border-color: $color.accent;
+    }
 
     &:is([aria-pressed="true"], [data-pressed="true"]) {
       background: $color.primary;
@@ -85,16 +134,18 @@
     border-radius: 0.2rem;
     background: $color.surface-2;
     border-color: $color.border;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   &[data-state="open"] {
-    background: #431c0a;
+    background: #451c08;
     border-color: $color.primary;
     color: #fed7aa;
   }
 
   &[data-state="sealed"] {
-    background: #123820;
+    background: #10351f;
     border-color: #22c55e;
     color: #bbf7d0;
   }
@@ -103,8 +154,23 @@
 @template lock-meter {
   @block layout {
     width: 100%;
-    height: 1rem;
-    accent-color: $color.accent;
+    height: 0.9rem;
+    appearance: none;
+    border: 1px solid $color.border-strong;
+    border-radius: 0.2rem;
+    overflow: hidden;
+    background: #0a1219;
+  }
+
+  &::-webkit-progress-bar {
+    background: #0a1219;
+  }
+  &::-webkit-progress-value {
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    transition: width 140ms ease;
+  }
+  &::-moz-progress-bar {
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
   }
 }
 
@@ -113,7 +179,8 @@
     @parent;
     background: $color.surface;
     color: $color.fg;
-    border: 1px solid $color.border;
+    border: 1px solid $color.border-strong;
+    box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.85);
     width: min(94vw, 54rem);
     max-width: 54rem;
   }

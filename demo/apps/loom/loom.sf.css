@@ -1,18 +1,19 @@
+// LOOM: Bauhaus Weimar Jacquard Weaving Studio
 @import "starfall:ui";
 
 @theme {
-  $color.bg: #f1ece0;
-  $color.surface: #faf7f0;
-  $color.surface-2: #e7e0d0;
-  $color.surface-3: #dbd2be;
+  $color.bg: #efe9dc;
+  $color.surface: #faf7ef;
+  $color.surface-2: #e5ddc9;
+  $color.surface-3: #d8ceb7;
   $color.fg: #18181b;
-  $color.muted: #524f46;
-  $color.subtle: #6d695e;
-  $color.border: #bfb6a3;
-  $color.primary: #1b49d4;
-  $color.on-primary: #faf7f0;
-  $color.accent: #c92d1e;
-  $color.on-accent: #faf7f0;
+  $color.muted: #504d44;
+  $color.subtle: #6b675c;
+  $color.border: #bdb39f;
+  $color.primary: #1a47d1;
+  $color.on-primary: #faf7ef;
+  $color.accent: #c82b1d;
+  $color.on-accent: #faf7ef;
   $color.danger: #b91c1c;
   $font.sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   $font.mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -21,9 +22,42 @@
 @template loom-shell {
   @block layout {
     min-height: 100vh;
-    background: $color.bg;
+    background-color: $color.bg;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(24, 24, 27, 0.03) 0px,
+        rgba(24, 24, 27, 0.03) 1px,
+        transparent 1px,
+        transparent 16px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(24, 24, 27, 0.03) 0px,
+        rgba(24, 24, 27, 0.03) 1px,
+        transparent 1px,
+        transparent 16px
+      );
     color: $color.fg;
     font-family: $font.sans;
+  }
+}
+
+@template bauhaus-ribbon {
+  @block layout {
+    height: 6px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      #1a47d1 0%,
+      #1a47d1 34%,
+      #c82b1d 34%,
+      #c82b1d 64%,
+      #d48806 64%,
+      #d48806 86%,
+      #18181b 86%,
+      #18181b 100%
+    );
   }
 }
 
@@ -32,6 +66,7 @@
     background: $color.surface;
     border: 2px solid $color.fg;
     border-radius: 0;
+    box-shadow: 5px 5px 0 #18181b;
   }
 }
 
@@ -46,7 +81,13 @@
     border: 2px solid $color.fg;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
+    transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
+  }
+
+  &:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 $color.fg;
   }
 
   @variant ultramarine {
@@ -73,55 +114,89 @@
 @template heddle-cell {
   @block layout {
     aspect-ratio: 1 / 1;
-    border: 1px solid $color.fg;
+    border: 2px solid $color.fg;
     background: $color.surface;
     cursor: pointer;
     padding: 0;
-    transition: background-color 110ms ease;
+    transition: background-color 100ms ease, transform 100ms ease;
+  }
+
+  &:hover {
+    background: $color.surface-2;
   }
 
   @state pressed {
     background: $color.fg;
+    box-shadow: inset 0 0 0 3px $color.surface;
   }
 }
 
 @template cloth-cell {
   @block layout {
     aspect-ratio: 1 / 1;
-    border: 1px solid ($color.fg | alpha(25%));
-    background: $color.surface;
+    border: 1px solid rgba(24, 24, 27, 0.24);
+    background-color: $color.surface;
+    transition: background-color 120ms ease;
   }
 
   &[data-thread="ultramarine"] {
-    background: #1b49d4;
+    background-color: #1a47d1;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 2px,
+      transparent 2px,
+      transparent 5px
+    );
   }
   &[data-thread="vermilion"] {
-    background: #c92d1e;
+    background-color: #c82b1d;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 2px,
+      transparent 2px,
+      transparent 5px
+    );
   }
   &[data-thread="ochre"] {
-    background: #d48806;
+    background-color: #d48806;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(24, 24, 27, 0.12) 0px,
+      rgba(24, 24, 27, 0.12) 2px,
+      transparent 2px,
+      transparent 5px
+    );
   }
   &[data-thread="charcoal"] {
-    background: #18181b;
+    background-color: #1c1c20;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.11) 0px,
+      rgba(255, 255, 255, 0.11) 2px,
+      transparent 2px,
+      transparent 5px
+    );
   }
   &[data-thread="linen"] {
-    background: #e6dcc8;
+    background-color: #e6dcc8;
   }
 }
 
 @template bobbin-dot {
   @block surface {
-    width: 1rem;
-    height: 1rem;
+    width: 1.15rem;
+    height: 1.15rem;
     border: 2px solid $color.fg;
     display: inline-block;
     flex-shrink: 0;
   }
 
-  &[data-color="ultramarine"] { background: #1b49d4; }
-  &[data-color="vermilion"] { background: #c92d1e; }
+  &[data-color="ultramarine"] { background: #1a47d1; }
+  &[data-color="vermilion"] { background: #c82b1d; }
   &[data-color="ochre"] { background: #d48806; }
-  &[data-color="charcoal"] { background: #18181b; }
+  &[data-color="charcoal"] { background: #1c1c20; }
   &[data-color="linen"] { background: #e6dcc8; }
 }
 
@@ -131,6 +206,7 @@
     background: $color.surface;
     color: $color.fg;
     border: 2px solid $color.fg;
+    box-shadow: 8px 8px 0 $color.fg;
     width: min(94vw, 54rem);
     max-width: 54rem;
   }
