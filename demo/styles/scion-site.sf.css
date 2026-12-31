@@ -1,35 +1,35 @@
-// ScionJS Main Showcase: Botanical Graft & Precision Herbarium Press
+// ScionJS Framework Functionality Showcase: Botanical Graft Herbarium
 @import "starfall:ui";
 
 @theme {
-  $color.bg: #f3ede0;
-  $color.surface: #fcf9f2;
-  $color.surface-2: #e9e1d1;
-  $color.surface-3: #ded4c1;
-  $color.fg: #141c18;
-  $color.muted: #4b564f;
-  $color.subtle: #647068;
-  $color.border: #cfc5b2;
-  $color.border-strong: #b0a48d;
+  $color.bg: #f5f0e7;
+  $color.surface: #fdfbf7;
+  $color.surface-2: #ede6d9;
+  $color.surface-3: #e1d8c7;
+  $color.fg: #151e19;
+  $color.muted: #4b5750;
+  $color.subtle: #647169;
+  $color.border: #d5cbb9;
+  $color.border-strong: #b6aa94;
   $color.primary: #145e47;
-  $color.on-primary: #fcf9f2;
+  $color.on-primary: #fdfbf7;
   $color.accent: #a63d1b;
-  $color.on-accent: #fcf9f2;
+  $color.on-accent: #fdfbf7;
   $color.danger: #b42318;
   $font.sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   $font.mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 @theme dark {
-  $color.bg: #0d1612;
-  $color.surface: #13201a;
-  $color.surface-2: #1a2b23;
-  $color.surface-3: #22382e;
-  $color.fg: #eff2ec;
+  $color.bg: #0e1612;
+  $color.surface: #14201a;
+  $color.surface-2: #1b2b23;
+  $color.surface-3: #23382e;
+  $color.fg: #eff3ee;
   $color.muted: #a6b7ae;
-  $color.subtle: #7f958a;
+  $color.subtle: #80968b;
   $color.border: #273e33;
-  $color.border-strong: #3a594a;
+  $color.border-strong: #3b594a;
   $color.primary: #63cfa6;
   $color.on-primary: #091812;
   $color.accent: #ef9975;
@@ -37,24 +37,11 @@
   $color.danger: #f97066;
 }
 
-@interface graft-panel-contract {
-  @block surface;
-}
-
-@abstract template graft-paper implements graft-panel-contract {
-  @block layout {
-    border-radius: 0.55rem;
-    position: relative;
-  }
-
-  @abstract @block surface;
-}
-
 @template serif-display {
   @block typography {
     font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
     font-optical-sizing: auto;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.025em;
   }
 }
 
@@ -65,12 +52,8 @@
     color: $color.fg;
     font-family: $font.sans;
     background-image:
-      radial-gradient(ellipse 85% 42% at 84% -4%, ($color.primary | alpha(13%)), transparent 62%),
-      radial-gradient(ellipse 65% 36% at 6% 10%, ($color.accent | alpha(8%)), transparent 58%),
-      linear-gradient(to right, ($color.primary | alpha(6%)) 1px, transparent 1px),
-      linear-gradient(to bottom, ($color.primary | alpha(6%)) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-    background-position: top center;
+      radial-gradient(ellipse 80% 34% at 82% -4%, ($color.primary | alpha(9%)), transparent 64%),
+      radial-gradient(ellipse 55% 28% at 10% 8%, ($color.accent | alpha(5%)), transparent 58%);
   }
 }
 
@@ -79,9 +62,9 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    border-bottom: 1px solid $color.border-strong;
+    border-bottom: 1px solid $color.border;
     box-shadow: inset 0 3px 0 $color.primary;
-    background: $color.bg | alpha(92%);
+    background: $color.bg | alpha(93%);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
@@ -89,8 +72,7 @@
 
 @template nav-anchor {
   @block typography {
-    @apply px:3 py:1.5 radius:sm text:xs font:semibold no-underline transition;
-    letter-spacing: 0.02em;
+    @apply px:2.5 py:1.5 radius:sm text:xs font:semibold no-underline transition;
     color: $color.muted;
   }
   &:hover {
@@ -99,30 +81,44 @@
   }
 }
 
+@template toc-rail {
+  @block layout {
+    position: sticky;
+    top: 5.25rem;
+    align-self: start;
+  }
+}
+
+@template toc-link {
+  @block layout {
+    @apply row center gap:2.5 px:3 py:2 radius:sm text:xs font:medium no-underline transition;
+    color: $color.muted;
+    border-left: 2px solid transparent;
+  }
+
+  &:hover {
+    color: $color.fg;
+    background: $color.surface-2 | alpha(75%);
+    border-left-color: $color.primary;
+  }
+}
+
 @template plate-banner {
   @block layout {
     @apply row wrap between center gap:3 py:2.5 mono text:xs;
     border-top: 2px solid $color.primary;
-    border-bottom: 1px solid $color.border-strong;
+    border-bottom: 1px solid $color.border;
     color: $color.muted;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-  }
-}
-
-@template plate-divider {
-  @block layout {
-    @apply row wrap between end gap:4 pt:4 pb:4;
-    border-top: 2px solid $color.fg;
-    border-bottom: 1px solid $color.border-strong;
   }
 }
 
 @template graft-diamond {
   @block layout {
     display: inline-block;
-    width: 0.55rem;
-    height: 0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
     transform: rotate(45deg);
     background: $color.accent;
     border: 1px solid $color.primary;
@@ -130,28 +126,81 @@
   }
 }
 
+@template proof-section {
+  @block layout {
+    @apply col gap:4;
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@template proof-header {
+  @block layout {
+    @apply row wrap between end gap:3 pb:3;
+    border-bottom: 1px solid $color.border;
+  }
+}
+
+@template proof-card {
+  @block surface {
+    background: $color.surface;
+    border: 1px solid $color.border;
+    border-radius: 0.75rem;
+    box-shadow: 0 12px 30px -24px ($color.fg | alpha(22%));
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  @variant featured {
+    border-color: $color.primary;
+    box-shadow:
+      0 0 0 2px ($color.primary | alpha(22%)),
+      0 18px 36px -24px ($color.primary | alpha(32%));
+  }
+
+  @variant elevated {
+    border-top: 3px solid $color.primary;
+  }
+
+  @state busy {
+    border-color: $color.accent;
+  }
+}
+
+@template proof-well {
+  @block surface {
+    background: $color.surface-2 | alpha(72%);
+    border: 1px solid $color.border;
+    border-radius: 0.55rem;
+  }
+}
+
+@template stat-tile {
+  @block surface {
+    @apply col gap:1 p:4 radius:md border;
+    background: $color.surface;
+    border-color: $color.border;
+  }
+}
+
 @template graft-btn extends ui-btn {
   @block layout {
     @parent;
-    --sf-btn-radius: 0.35rem;
+    --sf-btn-radius: 0.4rem;
   }
 
   @block surface {
     @parent;
     font-weight: 600;
     letter-spacing: -0.01em;
-    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 130ms ease;
   }
 
   @variant solid {
     background: $color.primary;
     color: $color.on-primary;
     border-color: $color.primary;
-    box-shadow: 0 2px 8px -2px ($color.primary | alpha(45%));
 
     &:hover {
       background: $color.primary | lighten(6%);
-      transform: translateY(-1px);
     }
   }
 
@@ -159,11 +208,9 @@
     background: $color.accent;
     color: $color.on-accent;
     border-color: $color.accent;
-    box-shadow: 0 2px 8px -2px ($color.accent | alpha(42%));
 
     &:hover {
       background: $color.accent | lighten(6%);
-      transform: translateY(-1px);
     }
   }
 
@@ -184,200 +231,15 @@
     }
   }
 
-  @variant ink {
-    background: $color.fg;
-    color: $color.bg;
-    border-color: $color.fg;
-  }
-
   @state busy {
-    opacity: 0.75;
+    opacity: 0.72;
     cursor: progress;
-  }
-}
-
-@template folio-card extends graft-paper {
-  @block surface {
-    background: $color.surface;
-    border: 1px solid $color.border-strong;
-    box-shadow:
-      inset 0 0 0 3px $color.surface,
-      inset 0 0 0 4px ($color.border | alpha(48%)),
-      0 14px 32px -24px ($color.fg | alpha(20%));
-    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-  }
-
-  @variant specimen-box {
-    border-color: $color.primary | alpha(65%);
-    border-top: 3px solid $color.primary;
-    background:
-      radial-gradient(ellipse 85% 40% at 100% 0%, ($color.primary | alpha(9%)), transparent 65%),
-      $color.surface;
-    box-shadow:
-      inset 0 0 0 4px $color.surface,
-      inset 0 0 0 5px ($color.primary | alpha(24%)),
-      0 22px 48px -28px ($color.primary | alpha(34%));
-  }
-
-  @variant featured {
-    border-color: $color.accent;
-    border-top-color: $color.accent;
-    box-shadow:
-      inset 0 0 0 4px $color.surface,
-      inset 0 0 0 5px ($color.accent | alpha(45%)),
-      0 22px 48px -24px ($color.accent | alpha(36%));
-  }
-
-  @variant subtle {
-    background: $color.surface-2;
-    border-color: $color.border;
-    box-shadow: none;
-  }
-
-  @state busy {
-    border-color: $color.accent;
-  }
-}
-
-@template herbarium-diagram {
-  @block layout {
-    @apply row between center gap:3 p:3 radius:md border;
-    background: $color.surface-2 | alpha(72%);
-    border-color: $color.border-strong;
-  }
-}
-
-@template ledger-row {
-  @block layout {
-    @apply row between center gap:3 w:full px:4 py:3 text:left cursor:pointer transition;
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid $color.border;
-    color: $color.fg;
-    font-family: $font.sans;
-  }
-
-  &:last-of-type {
-    border-bottom: 0;
-  }
-
-  &:hover {
-    background: $color.primary | alpha(7%);
-  }
-
-  @state selected {
-    background: $color.primary | alpha(14%);
-    box-shadow: inset 4px 0 0 $color.primary;
-  }
-}
-
-@template specimen-plate {
-  @block layout {
-    @apply col between gap:5 p:6 @md:p:8 radius:lg border overflow:hidden relative;
-    min-height: 29rem;
-    box-shadow: 0 24px 52px -28px rgba(0, 0, 0, 0.34);
-    transition: background-color 220ms ease, border-color 220ms ease;
-  }
-
-  @block surface {
-    background: $color.surface;
-    border-color: $color.border-strong;
-  }
-
-  @slot emblem {
-    width: 6.75rem;
-    height: 6.75rem;
-    flex-shrink: 0;
-    border-radius: 0.65rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid color-mix(in oklab, currentColor 24%, transparent);
-    background: color-mix(in oklab, currentColor 7%, transparent);
-  }
-
-  &[data-specimen="atelier"] {
-    background:
-      radial-gradient(circle at 86% 24%, rgba(29, 77, 143, 0.14), transparent 52%),
-      radial-gradient(circle at 14% 88%, rgba(179, 72, 34, 0.12), transparent 55%),
-      linear-gradient(155deg, #f8f2e8 0%, #ebe0ce 100%);
-    border-color: #bfa98b;
-    color: #261e17;
-  }
-  &[data-specimen="dispatch"] {
-    background:
-      radial-gradient(circle at 86% 24%, rgba(245, 166, 35, 0.2), transparent 52%),
-      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 22px),
-      linear-gradient(155deg, #1b2027 0%, #0f1216 100%);
-    border-color: #3d4756;
-    color: #f3f1ea;
-  }
-  &[data-specimen="apothecary"] {
-    background:
-      radial-gradient(circle at 82% 24%, rgba(223, 158, 67, 0.22), transparent 54%),
-      radial-gradient(circle at 20% 85%, rgba(217, 130, 150, 0.15), transparent 56%),
-      linear-gradient(155deg, #2b1d26 0%, #150e13 100%);
-    border-color: #634454;
-    color: #f4ebe2;
-  }
-  &[data-specimen="loom"] {
-    background:
-      repeating-linear-gradient(90deg, rgba(24, 24, 27, 0.04) 0px, rgba(24, 24, 27, 0.04) 1px, transparent 1px, transparent 12px),
-      repeating-linear-gradient(0deg, rgba(24, 24, 27, 0.04) 0px, rgba(24, 24, 27, 0.04) 1px, transparent 1px, transparent 12px),
-      linear-gradient(155deg, #f4efe4 0%, #e6decf 100%);
-    border-color: #18181b;
-    border-width: 2px;
-    color: #18181b;
-  }
-  &[data-specimen="exchange"] {
-    background:
-      radial-gradient(circle at 84% 24%, rgba(216, 180, 103, 0.2), transparent 52%),
-      linear-gradient(155deg, #123026 0%, #081813 100%);
-    border-color: #3b6f5c;
-    color: #f6f3ea;
-  }
-  &[data-specimen="darkroom"] {
-    background:
-      radial-gradient(circle at 82% 26%, rgba(244, 63, 94, 0.26), transparent 54%),
-      linear-gradient(155deg, #190c10 0%, #080607 100%);
-    border-color: #6b2131;
-    color: #f5e6d8;
-  }
-  &[data-specimen="harbor"] {
-    background:
-      radial-gradient(circle at 84% 24%, rgba(249, 115, 22, 0.22), transparent 50%),
-      radial-gradient(circle at 18% 88%, rgba(56, 189, 248, 0.16), transparent 54%),
-      linear-gradient(155deg, #172938 0%, #0c1620 100%);
-    border-color: #39556c;
-    color: #eef3f7;
-  }
-  &[data-specimen="folio"] {
-    background:
-      repeating-linear-gradient(0deg, rgba(124, 29, 44, 0.04) 0px, rgba(124, 29, 44, 0.04) 1px, transparent 1px, transparent 18px),
-      linear-gradient(155deg, #f8f2e8 0%, #eae0d0 100%);
-    border-color: #b79e88;
-    color: #281b1d;
-  }
-  &[data-specimen="foundry"] {
-    background:
-      radial-gradient(circle at 86% 24%, rgba(179, 31, 23, 0.12), transparent 48%),
-      linear-gradient(155deg, #eeece6 0%, #dad7ce 100%);
-    border-color: #141413;
-    color: #141413;
-  }
-  &[data-specimen="terra"] {
-    background:
-      radial-gradient(circle at 84% 24%, rgba(234, 179, 8, 0.2), transparent 52%),
-      radial-gradient(circle at 18% 86%, rgba(249, 115, 22, 0.16), transparent 54%),
-      linear-gradient(155deg, #24211e 0%, #121110 100%);
-    border-color: #544b3e;
-    color: #ebe9e0;
   }
 }
 
 @template tab-pill {
   @block layout {
-    @apply px:3.5 py:1.5 radius:sm text:xs font:semibold cursor:pointer transition;
+    @apply px:3 py:1.5 radius:sm text:xs font:semibold cursor:pointer transition;
     background: transparent;
     border: 1px solid transparent;
     color: $color.muted;
@@ -393,7 +255,6 @@
     background: $color.primary;
     color: $color.on-primary;
     border-color: $color.primary;
-    box-shadow: 0 2px 6px -2px ($color.primary | alpha(40%));
   }
 }
 
@@ -402,68 +263,70 @@
     @apply inline-flex center px:2.5 py:0.5 radius:sm text:xs font:mono font:semibold;
     background: $color.surface-2;
     color: $color.fg;
-    border: 1px solid $color.border-strong;
+    border: 1px solid $color.border;
   }
 
   @variant primary {
     background: $color.primary | alpha(12%);
     color: $color.primary;
-    border-color: $color.primary | alpha(38%);
+    border-color: $color.primary | alpha(35%);
   }
 
   @variant accent {
     background: $color.accent | alpha(12%);
     color: $color.accent | darken(16%);
-    border-color: $color.accent | alpha(36%);
+    border-color: $color.accent | alpha(35%);
 
     @dark {
       color: $color.accent;
     }
   }
-}
 
-@template code-frame {
-  @block layout {
-    @apply col overflow:hidden radius:md border;
-    background: #0d1a15;
-    border-color: #244035;
-    color: #edf3ee;
-    box-shadow: 0 18px 38px -24px rgba(10, 25, 19, 0.55);
-  }
-
-  @slot bar {
-    @apply row between center px:4 py:2.5 text:xs font:mono;
-    background: #13251e;
-    color: #9dc2b3;
-    border-bottom: 1px solid #244035;
-  }
-
-  @slot body {
-    @apply m:0 p:4 font:mono text:xs leading:relaxed overflow:auto;
-    max-height: 22rem;
-    white-space: pre;
-    color: #edf3ee;
+  @variant danger {
+    background: #fee4e2;
+    color: #912018;
+    border-color: #f97066;
   }
 }
 
-@template graft-dialog extends ui-dialog {
+@template swap-zone {
   @block surface {
-    @parent;
-    background: $color.surface;
-    color: $color.fg;
-    border: 1px solid $color.primary | alpha(55%);
-    box-shadow: 0 28px 64px -20px rgba(10, 25, 19, 0.48);
-    max-width: 56rem;
-    width: min(94vw, 56rem);
+    @apply p:4 radius:md border;
+    background: $color.surface-2 | alpha(60%);
+    border-style: dashed;
+    border-color: $color.primary | alpha(55%);
   }
 }
 
-@template swap-stage {
-  @block layout {
-    @apply p:5 radius:md border;
+@template island-box {
+  @block surface {
+    @apply col gap:3 p:4 radius:md border;
+    background: $color.surface;
+    border-color: $color.border-strong;
+  }
+
+  @variant outer {
+    border-left: 4px solid $color.primary;
+  }
+
+  @variant inner {
+    border-left: 4px solid $color.accent;
+    background: $color.surface-2 | alpha(55%);
+  }
+}
+
+@template diag-row {
+  @block surface {
+    @apply col gap:1 p:3 radius:md border mono text:xs;
     background: $color.surface-2;
-    border-style: dashed;
-    border-color: $color.primary | alpha(60%);
+    border-color: $color.border-strong;
+  }
+
+  &[data-severity="error"] {
+    border-left: 4px solid $color.danger;
+  }
+  &[data-severity="warning"] {
+    border-left: 4px solid $color.accent;
   }
 }
 
@@ -479,24 +342,131 @@
 
   &[data-state="pending"] {
     background: $color.accent;
-    box-shadow: 0 0 0 3px ($color.accent | alpha(28%));
+    box-shadow: 0 0 0 3px ($color.accent | alpha(25%));
   }
   &[data-state="resolved"] {
     background: $color.primary;
-    box-shadow: 0 0 0 3px ($color.primary | alpha(24%));
+    box-shadow: 0 0 0 3px ($color.primary | alpha(22%));
   }
   &[data-state="aborted"] {
     background: $color.danger;
   }
+  &[data-state="rejected"] {
+    background: $color.danger;
+  }
+  &[data-state="dropped"] {
+    background: $color.subtle;
+  }
+}
+
+@template code-frame {
+  @block layout {
+    @apply col overflow:hidden radius:md border;
+    background: #0e1a15;
+    border-color: #244035;
+    color: #edf3ee;
+  }
+
+  @slot bar {
+    @apply row between center px:4 py:2 text:xs font:mono;
+    background: #14251e;
+    color: #9ec4b5;
+    border-bottom: 1px solid #244035;
+  }
+
+  @slot body {
+    @apply m:0 p:4 font:mono text:xs leading:relaxed overflow:auto;
+    max-height: 21rem;
+    white-space: pre;
+    color: #edf3ee;
+  }
+}
+
+@template code-disclosure {
+  @block surface {
+    border: 1px solid $color.border;
+    border-radius: 0.55rem;
+    background: $color.surface;
+    overflow: hidden;
+  }
+
+  & > summary {
+    padding: 0.65rem 1rem;
+    font-family: $font.mono;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $color.primary;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+  }
+
+  & > summary:hover {
+    background: $color.surface-2 | alpha(65%);
+  }
+}
+
+@template scion-progress {
+  @block layout {
+    width: 100%;
+    height: 0.65rem;
+    appearance: none;
+    border: 1px solid $color.border-strong;
+    border-radius: 999px;
+    overflow: hidden;
+    background: $color.surface-2;
+  }
+
+  &::-webkit-progress-bar {
+    background: $color.surface-2;
+  }
+  &::-webkit-progress-value {
+    background: linear-gradient(90deg, $color.primary, $color.accent);
+    border-radius: 999px;
+    transition: width 140ms ease;
+  }
+  &::-moz-progress-bar {
+    background: linear-gradient(90deg, $color.primary, $color.accent);
+  }
+}
+
+@template graft-dialog extends ui-dialog {
+  @block surface {
+    @parent;
+    background: $color.surface;
+    color: $color.fg;
+    border: 1px solid $color.primary | alpha(55%);
+    box-shadow: 0 28px 64px -20px rgba(10, 25, 19, 0.48);
+    max-width: 56rem;
+    width: min(94vw, 56rem);
+  }
 }
 
 @layer sf.reset {
+  html {
+    scroll-behavior: smooth;
+  }
   html,
   body {
     overflow-x: clip;
   }
-
   [data-sf*="grid"] > * {
     min-width: 0;
+  }
+  input[type="range"] {
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: $color.surface-3;
+    border: 1px solid $color.border-strong;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: $color.primary;
+    border: 2px solid $color.surface;
   }
 }

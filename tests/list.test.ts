@@ -108,4 +108,60 @@ describe('ScionJS keyed <template> list reconciliation', () => {
 
     app.stop();
   });
+
+  it('preserves nested [data-sc] child component instances across keyed list reorders', async () => {
+    let childSetupCalls = 0;
+    const rows = signal([
+      { id: '1', label: 'First' },
+      { id: '2', label: 'Second' },
+      { id: '3', label: 'Third' },
+    ]);
+
+    const RowStamp = defineComponent({
+      name: 'row-stamp',
+      setup() {
+        childSetupCalls += 1;
+        const stamp = signal(`#${childSetupCalls}`);
+        return { state: { stamp }, actions: {} };
+      },
+    });
+
+    const ListHost = defineComponent({
+      name: 'list-host',
+      setup() {
+        return { state: { rows }, actions: {} };
+      },
+    });
+
+    const root = document.createElement('div');
+    const host = document.createElement('div');
+    host.setAttribute('data-sc', 'list-host');
+    const ul = document.createElement('ul');
+    ul.setAttribute('data-sc-list', 'rows');
+    ul.setAttribute('data-sc-key', 'id');
+    const tpl = document.createElement('template');
+    const li = document.createElement('li');
+    const badge = document.createElement('span');
+    badge.setAttribute('data-sc', 'row-stamp');
+    badge.setAttribute('data-sc-bind', 'text=stamp');
+    li.append(badge);
+    tpl.content.append(li);
+    ul.append(tpl);
+    host.append(ul);
+    root.append(host);
+    document.body.append(root);
+
+    const app = createApp({ components: [ListHost, RowStamp], root }).start();
+    expect(childSetupCalls).toBe(3);
+
+    rows.value = [...rows.peek()].reverse();
+    flush();
+    await new Promise((r) => setTimeout(r, 0));
+
+    expect(childSetupCalls).toBe(3);
+    const stamps = Array.from(ul.querySelectorAll('li span')).map((el) => el.textContent);
+    expect(stamps).toEqual(['#3', '#2', '#1']);
+
+    app.stop();
+  });
 });

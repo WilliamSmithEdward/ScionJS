@@ -11,7 +11,7 @@ ScionJS is a love letter to Symfony, Twig, Stimulus, and the native HTML platfor
 - **CSS owns the presentation:** Plain CSS, CSS Modules, or [StarfallCSS](https://github.com/WilliamSmithEdward/StarfallCSS) own layout, themes, and motion. ScionJS never touches `element.style`.
 - **JavaScript owns state-to-DOM sync:** Fine-grained reactive bindings, keyed `<template>` reconciliation, cancellable async tasks, and native `MutationObserver` fragment swaps.
 
-- **[Live Interactive Demo & 10-App Showcase](https://williamsmithedward.github.io/ScionJS/)**
+- **[Live Interactive 8-Proof Framework Showcase](https://williamsmithedward.github.io/ScionJS/)**
 - **[Step-by-Step Walkthrough (`Tutorial.md`)](./Tutorial.md)**
 - **[AI Coding Agent Guide (`AgentImplementation.md`)](./AgentImplementation.md)**
 
@@ -177,6 +177,6 @@ npm run typecheck   # Strict TypeScript + type-level inference tests
 npm run lint        # ESLint (including innerHTML and inline .style bans)
 npm run check:scion # Static contract verification across all demo apps
 npm run check:starfall # StarfallCSS template and WCAG AA contrast verification
-npm run dev         # Start interactive demo & 10-app showcase
+npm run dev         # Start interactive 8-proof framework showcase
 npm run build       # Build GitHub Pages static demo site to dist/
 ```

@@ -1,16 +1,6 @@
 {
   "templates": [
-    "demo/styles/scion-site.sf.css",
-    "demo/apps/atelier/atelier.sf.css",
-    "demo/apps/dispatch/dispatch.sf.css",
-    "demo/apps/apothecary/apothecary.sf.css",
-    "demo/apps/loom/loom.sf.css",
-    "demo/apps/exchange/exchange.sf.css",
-    "demo/apps/darkroom/darkroom.sf.css",
-    "demo/apps/harbor/harbor.sf.css",
-    "demo/apps/folio/folio.sf.css",
-    "demo/apps/foundry/foundry.sf.css",
-    "demo/apps/terra/terra.sf.css"
+    "demo/styles/scion-site.sf.css"
   ],
   "content": [
     "demo"
