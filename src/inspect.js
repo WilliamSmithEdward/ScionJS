@@ -126,11 +126,13 @@ export function serializeValue(value, depth = 0, seen = new WeakSet()) {
 export function createTraceBuffer(maxEntries = 120) {
   const entries = [];
   const listeners = new Set();
+  let nextSeq = 0;
 
   return {
     push(entry) {
+      nextSeq += 1;
       const record = Object.freeze({
-        seq: entries.length + 1,
+        seq: nextSeq,
         timestamp: Date.now(),
         ...entry,
       });

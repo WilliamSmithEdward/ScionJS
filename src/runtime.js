@@ -419,6 +419,8 @@ export function createApp(options = {}) {
 
       for (const removed of record.removedNodes) {
         if (!isElementNode(removed)) continue;
+        // Nodes reordered via insertBefore() within the same root stay connected and must keep state.
+        if (removed.isConnected && observeTarget.contains(removed)) continue;
         unmountSubtree(removed);
         if (ownerOfTarget && !findEnclosingManagedList(record.target, ownerOfTarget.el)) {
           unbindSubtreeFromInstance(ownerOfTarget, removed);

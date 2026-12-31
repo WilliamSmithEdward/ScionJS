@@ -439,6 +439,7 @@ export function auditMarkupSource(html, filePath, contractsByName) {
   const componentStack = [];
   const listStack = [];
   let templateDepth = 0;
+  let ignoreDepth = 0;
   let match;
 
   while ((match = tagRegex.exec(cleaned)) !== null) {
@@ -452,6 +453,7 @@ export function auditMarkupSource(html, filePath, contractsByName) {
     if (isClose) {
       while (tagStack.length > 0) {
         const popped = tagStack.pop();
+        if (popped.ignored) ignoreDepth = Math.max(0, ignoreDepth - 1);
         if (popped.tag === 'template') templateDepth = Math.max(0, templateDepth - 1);
         if (popped.listEntry) {
           const listInfo = listStack.pop();
@@ -505,6 +507,16 @@ export function auditMarkupSource(html, filePath, contractsByName) {
     }
 
     const attrs = parseTagAttributes(attrStr);
+    const startsIgnore = attrs.has('data-sc-ignore');
+    if (ignoreDepth > 0) {
+      if (!selfClosing) {
+        if (tag === 'template') templateDepth += 1;
+        tagStack.push({ tag, compEntry: null, listEntry: null, ignored: startsIgnore });
+        if (startsIgnore) ignoreDepth += 1;
+      }
+      continue;
+    }
+
     let compEntry = null;
     let listEntry = null;
 
@@ -568,13 +580,14 @@ export function auditMarkupSource(html, filePath, contractsByName) {
         suppliedProps,
         foundRefs: new Set(),
         hasJsonProps: false,
+        templateDepth,
       };
       componentStack.push(compEntry);
     }
 
     const activeComp = componentStack.at(-1) ?? null;
 
-    if (attrs.has('data-sc-ref') && activeComp && templateDepth === 0) {
+    if (attrs.has('data-sc-ref') && activeComp && templateDepth === activeComp.templateDepth) {
       const refName = attrs.get('data-sc-ref').trim();
       activeComp.foundRefs.add(refName);
       if (activeComp.contract) {
@@ -740,7 +753,8 @@ export function auditMarkupSource(html, filePath, contractsByName) {
 
     if (!selfClosing) {
       if (tag === 'template') templateDepth += 1;
-      tagStack.push({ tag, compEntry, listEntry });
+      if (startsIgnore) ignoreDepth += 1;
+      tagStack.push({ tag, compEntry, listEntry, ignored: startsIgnore });
     } else {
       if (listEntry) listStack.pop();
       if (compEntry) componentStack.pop();
