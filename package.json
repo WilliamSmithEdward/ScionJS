@@ -1,0 +1,103 @@
+{
+  "name": "scionjs",
+  "version": "0.1.0",
+  "description": "Zero-build, HTML-first reactive DOM framework: fine-grained bindings, keyed template reconciliation, async cancellation, and native fragment swaps.",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "author": "William Smith",
+  "homepage": "https://williamsmithedward.github.io/ScionJS/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WilliamSmithEdward/ScionJS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/WilliamSmithEdward/ScionJS/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "dom",
+    "reactive",
+    "signals",
+    "html-first",
+    "zero-build",
+    "esm",
+    "importmap",
+    "symfony",
+    "twig",
+    "stimulus",
+    "template",
+    "typescript"
+  ],
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/types.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/types.d.ts",
+      "import": "./src/index.js"
+    },
+    "./reactivity": {
+      "types": "./src/types.d.ts",
+      "import": "./src/reactivity.js"
+    },
+    "./contract": {
+      "types": "./src/types.d.ts",
+      "import": "./src/contract.js"
+    },
+    "./task": {
+      "types": "./src/types.d.ts",
+      "import": "./src/task.js"
+    },
+    "./runtime": {
+      "types": "./src/types.d.ts",
+      "import": "./src/runtime.js"
+    },
+    "./inspect": {
+      "types": "./src/types.d.ts",
+      "import": "./src/inspect.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "scion": "./cli/scion.js"
+  },
+  "files": [
+    "src",
+    "cli",
+    "README.md",
+    "AgentImplementation.md",
+    "Tutorial.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:scion": "node cli/scion.js check --strict --root demo --json",
+    "check:starfall": "starfall check --strict --json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.10.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "happy-dom": "^17.4.4",
+    "prettier": "^3.10.3",
+    "starfallcss": "^1.9.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

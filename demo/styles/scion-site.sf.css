@@ -1,0 +1,365 @@
+@import "starfall:ui";
+
+@theme {
+  $color.bg: #f6f2ea;
+  $color.surface: #fdfbf7;
+  $color.surface-2: #ede7db;
+  $color.surface-3: #e3dbcc;
+  $color.fg: #1c1a17;
+  $color.muted: #5a5349;
+  $color.subtle: #6f665a;
+  $color.border: #d8cfc0;
+  $color.primary: #1b664f;
+  $color.on-primary: #fdfbf7;
+  $color.accent: #a63f1e;
+  $color.on-accent: #fdfbf7;
+  $color.danger: #b42318;
+  $font.sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  $font.mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@theme dark {
+  $color.bg: #171513;
+  $color.surface: #201d1a;
+  $color.surface-2: #292521;
+  $color.surface-3: #342f2a;
+  $color.fg: #f1ece3;
+  $color.muted: #b4ab9d;
+  $color.subtle: #9a9082;
+  $color.border: #3a342e;
+  $color.primary: #5ec49f;
+  $color.on-primary: #0f2019;
+  $color.accent: #eb9373;
+  $color.on-accent: #24110b;
+  $color.danger: #f97066;
+}
+
+@template serif-display {
+  @block typography {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.025em;
+  }
+}
+
+@template site-shell {
+  @block layout {
+    min-height: 100vh;
+    background-color: $color.bg;
+    color: $color.fg;
+    font-family: $font.sans;
+    background-image:
+      linear-gradient(to right, ($color.border | alpha(28%)) 1px, transparent 1px),
+      linear-gradient(to bottom, ($color.border | alpha(28%)) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: top center;
+  }
+}
+
+@template site-bar {
+  @block layout {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid $color.border;
+    background: $color.bg | alpha(92%);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@template nav-anchor {
+  @block typography {
+    @apply px:3 py:1.5 radius:md text:sm font:medium no-underline transition;
+    color: $color.muted;
+  }
+  &:hover {
+    color: $color.fg;
+    background: $color.surface-2;
+  }
+}
+
+@template graft-btn extends ui-btn {
+  @block layout {
+    @parent;
+    --sf-btn-radius: 0.55rem;
+  }
+
+  @block surface {
+    @parent;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+  }
+
+  @variant solid {
+    background: $color.primary;
+    color: $color.on-primary;
+    border-color: $color.primary;
+  }
+
+  @variant copper {
+    background: $color.accent;
+    color: $color.on-accent;
+    border-color: $color.accent;
+  }
+
+  @variant paper {
+    background: $color.surface;
+    color: $color.fg;
+    border: 1px solid $color.border;
+
+    &:is([aria-pressed="true"], [data-pressed="true"]) {
+      background: $color.primary;
+      color: $color.on-primary;
+      border-color: $color.primary;
+    }
+  }
+
+  @variant ink {
+    background: $color.fg;
+    color: $color.bg;
+    border-color: $color.fg;
+  }
+
+  @state busy {
+    opacity: 0.72;
+    cursor: progress;
+  }
+}
+
+@template folio-card {
+  @block surface {
+    background: $color.surface;
+    border: 1px solid $color.border;
+    border-radius: 0.85rem;
+    box-shadow: 0 1px 2px ($color.fg | alpha(5%)), 0 10px 28px -18px ($color.fg | alpha(14%));
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  @variant featured {
+    border-color: $color.primary;
+    box-shadow: 0 0 0 2px ($color.primary | alpha(22%)), 0 14px 32px -18px ($color.primary | alpha(28%));
+  }
+
+  @variant subtle {
+    background: $color.surface-2;
+    box-shadow: none;
+  }
+
+  @state busy {
+    border-color: $color.accent;
+  }
+}
+
+@template ledger-row {
+  @block layout {
+    @apply row between center gap:3 w:full px:4 py:3 text:left cursor:pointer transition;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid $color.border;
+    color: $color.fg;
+    font-family: $font.sans;
+  }
+
+  &:last-of-type {
+    border-bottom: 0;
+  }
+
+  &:hover {
+    background: $color.surface-2;
+  }
+
+  @state selected {
+    background: $color.primary | alpha(12%);
+    box-shadow: inset 3px 0 0 $color.primary;
+  }
+}
+
+@template specimen-plate {
+  @block layout {
+    @apply col between gap:5 p:6 @md:p:8 radius:xl border overflow:hidden relative;
+    min-height: 27rem;
+    transition: background-color 220ms ease, border-color 220ms ease;
+  }
+
+  @block surface {
+    background: $color.surface;
+    border-color: $color.border;
+  }
+
+  &[data-specimen="atelier"] {
+    background: linear-gradient(155deg, #f7f1e6 0%, #ede2d0 100%);
+    border-color: #c9b59b;
+    color: #261e17;
+  }
+  &[data-specimen="dispatch"] {
+    background: linear-gradient(155deg, #1b1f25 0%, #111418 100%);
+    border-color: #363e4a;
+    color: #f3f1ea;
+  }
+  &[data-specimen="apothecary"] {
+    background: linear-gradient(155deg, #271b22 0%, #181015 100%);
+    border-color: #553b47;
+    color: #f4ebe2;
+  }
+  &[data-specimen="loom"] {
+    background: linear-gradient(155deg, #f3eee3 0%, #e7dfd0 100%);
+    border-color: #c7bba6;
+    color: #18181b;
+  }
+  &[data-specimen="exchange"] {
+    background: linear-gradient(155deg, #112b22 0%, #0a1b15 100%);
+    border-color: #2f5c4c;
+    color: #f6f3ea;
+  }
+  &[data-specimen="darkroom"] {
+    background: linear-gradient(155deg, #160c0e 0%, #090707 100%);
+    border-color: #591d2b;
+    color: #f5e6d8;
+  }
+  &[data-specimen="harbor"] {
+    background: linear-gradient(155deg, #172734 0%, #0e1922 100%);
+    border-color: #344d61;
+    color: #eef3f7;
+  }
+  &[data-specimen="folio"] {
+    background: linear-gradient(155deg, #f7f1e7 0%, #ece3d5 100%);
+    border-color: #c8b6a3;
+    color: #281b1d;
+  }
+  &[data-specimen="foundry"] {
+    background: linear-gradient(155deg, #eceae4 0%, #dcd9d0 100%);
+    border-color: #b5b0a6;
+    color: #141413;
+  }
+  &[data-specimen="terra"] {
+    background: linear-gradient(155deg, #211f1d 0%, #131211 100%);
+    border-color: #4a4339;
+    color: #ebe9e0;
+  }
+}
+
+@template plate-swatch {
+  @block layout {
+    @apply row center gap:1.5;
+  }
+
+  @slot chip {
+    width: 1.5rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    opacity: 0.85;
+  }
+}
+
+@template tab-pill {
+  @block layout {
+    @apply px:3.5 py:2 radius:md text:xs font:semibold cursor:pointer transition;
+    background: transparent;
+    border: 1px solid transparent;
+    color: $color.muted;
+    font-family: $font.sans;
+  }
+
+  &:hover {
+    color: $color.fg;
+    background: $color.surface-2;
+  }
+
+  @state selected {
+    background: $color.surface;
+    color: $color.fg;
+    border-color: $color.border;
+    box-shadow: 0 1px 2px ($color.fg | alpha(8%));
+  }
+}
+
+@template tag-chip {
+  @block layout {
+    @apply inline-flex center px:2.5 py:0.5 radius:full text:xs font:mono font:semibold;
+    background: $color.surface-2;
+    color: $color.fg;
+    border: 1px solid $color.border;
+  }
+
+  @variant primary {
+    background: $color.primary | alpha(14%);
+    color: $color.primary;
+    border-color: $color.primary | alpha(32%);
+  }
+
+  @variant accent {
+    background: $color.accent | alpha(14%);
+    color: $color.accent | darken(16%);
+    border-color: $color.accent | alpha(32%);
+
+    @dark {
+      color: $color.accent;
+    }
+  }
+}
+
+@template code-frame {
+  @block layout {
+    @apply col overflow:hidden radius:lg border;
+    background: #1b1917;
+    border-color: $color.border;
+    color: #f0ebe1;
+  }
+
+  @slot bar {
+    @apply row between center px:4 py:2.5 text:xs font:mono;
+    background: #25221f;
+    color: #bdb4a5;
+    border-bottom: 1px solid #35302b;
+  }
+
+  @slot body {
+    @apply m:0 p:4 font:mono text:xs leading:relaxed overflow:auto;
+    max-height: 22rem;
+    white-space: pre;
+    color: #f0ebe1;
+  }
+}
+
+@template graft-dialog extends ui-dialog {
+  @block surface {
+    @parent;
+    background: $color.surface;
+    color: $color.fg;
+    border: 1px solid $color.border;
+    max-width: 56rem;
+    width: min(94vw, 56rem);
+  }
+}
+
+@template swap-stage {
+  @block layout {
+    @apply p:5 radius:lg border;
+    background: $color.surface-2;
+    border-style: dashed;
+    border-color: $color.primary | alpha(45%);
+  }
+}
+
+@template status-dot {
+  @block layout {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: $color.muted;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  &[data-state="pending"] {
+    background: $color.accent;
+  }
+  &[data-state="resolved"] {
+    background: $color.primary;
+  }
+  &[data-state="aborted"] {
+    background: $color.danger;
+  }
+}

@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScionJS | HTML-First Reactive DOM Framework</title>
+    <meta
+      name="description"
+      content="Zero-build native ESM framework: fine-grained DOM bindings, keyed template reconciliation, built-in async cancellation, and native MutationObserver fragment swaps."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-sf="site-shell">
+    <a
+      href="#main-content"
+      data-sf="graft-btn solid sm | sr-only focus:(not-sr-only top:3 left:3 z:modal px:4 py:2) focus:!fixed"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Sticky Archival Header -->
+    <header data-sf="site-bar" data-sc="site-chrome">
+      <div
+        data-sf="row between center gap:3 w:full max-w:7xl mx:auto px:4 @md:px:8 py:3"
+      >
+        <a
+          href="https://github.com/WilliamSmithEdward/ScionJS"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-sf="row center gap:2.5 no-underline text:fg shrink:0"
+        >
+          <img src="./favicon.svg" alt="ScionJS graft mark" width="30" height="30" />
+          <span data-sf="serif-display | text:xl font:bold">ScionJS</span>
+          <span data-sf="tag-chip primary | hidden @sm:inline-flex">v0.1 · ESM</span>
+        </a>
+
+        <nav data-sf="hidden @lg:row center gap:1" aria-label="Primary navigation">
+          <a href="#showcase" data-sf="nav-anchor">10 Live Apps</a>
+          <a href="#lab" data-sf="nav-anchor">Graft Lab</a>
+          <a href="#architecture" data-sf="nav-anchor">Contract Surface</a>
+          <a href="#agents" data-sf="nav-anchor">AI Introspection</a>
+          <a href="#integration" data-sf="nav-anchor">Symfony &amp; ESM</a>
+        </nav>
+
+        <div data-sf="row center gap:2 shrink:0">
+          <div data-sc="scion-inspector">
+            <button
+              type="button"
+              data-sf="graft-btn paper xs"
+              data-sc-on="click->open"
+            >
+              Inspect DOM
+            </button>
+
+            <dialog
+              data-sc-ref="dialog"
+              data-sf="graft-dialog | p:0"
+              data-sc-on="click->backdropClose"
+              aria-labelledby="inspector-title"
+            >
+              <div data-sf="row between center gap:3 px:6 py:4 border-b">
+                <div data-sf="col gap:0.5">
+                  <h2 id="inspector-title" data-sf="serif-display | m:0 text:xl">
+                    Live ScionJS Inspector
+                  </h2>
+                  <span data-sf="text:xs mono text:muted" data-sc-bind="text=statsText"></span>
+                </div>
+                <div data-sf="row center gap:2">
+                  <button type="button" data-sf="graft-btn paper xs" data-sc-on="click->refresh">
+                    Refresh
+                  </button>
+                  <button
+                    type="button"
+                    data-sf="graft-btn solid xs"
+                    data-sc-on="click->copyJson"
+                    data-sc-bind="text=copyLabel"
+                  >
+                    Copy JSON
+                  </button>
+                  <button type="button" data-sf="graft-btn paper xs" data-sc-on="click->close">
+                    Close
+                  </button>
+                </div>
+              </div>
+
+              <div data-sf="col gap:4 p:6 overflow:auto max-h:70vh">
+                <div data-sf="row wrap between center gap:2">
+                  <span data-sf="tag-chip primary" data-sc-bind="text=diagnosticSummary"></span>
+                  <span data-sf="text:xs text:muted">
+                    Deterministic output of <code>app.inspect()</code>
+                  </span>
+                </div>
+
+                <div data-sf="grid cols:1 @md:cols:2 gap:3" data-sc-list="instances" data-sc-key="id">
+                  <template>
+                    <article data-sf="folio-card subtle | col gap:1.5 p:3.5">
+                      <div data-sf="row between center gap:2">
+                        <strong data-sf="mono text:xs text:primary" data-sc-bind="text=item.component"></strong>
+                        <span data-sf="tag-chip" data-sc-bind="text=item.bindingsLabel"></span>
+                      </div>
+                      <span data-sf="mono text:xs text:muted truncate" data-sc-bind="text=item.element"></span>
+                      <div data-sf="text:xs text:muted">
+                        <strong>state:</strong> <span data-sf="mono" data-sc-bind="text=item.stateKeys"></span>
+                      </div>
+                      <div data-sf="text:xs text:muted">
+                        <strong>actions:</strong> <span data-sf="mono" data-sc-bind="text=item.actionsList"></span>
+                      </div>
+                    </article>
+                  </template>
+                </div>
+
+                <div data-sf="code-frame">
+                  <div data-sf="@bar">
+                    <span>app.inspect()</span>
+                    <span>JSON snapshot</span>
+                  </div>
+                  <pre data-sf="@body" data-sc-bind="text=rawJson"></pre>
+                </div>
+              </div>
+            </dialog>
+          </div>
+
+          <button
+            type="button"
+            data-sf="graft-btn paper xs"
+            data-sc-on="click->toggleTheme"
+            data-sc-bind="aria.pressed=isDark"
+            title="Switch between Daylight Alabaster and Walnut Dark mode"
+          >
+            <span data-sc-bind="text=themeLabel">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main
+      id="main-content"
+      data-sf="col gap:14 @md:gap:16 w:full max-w:7xl mx:auto px:4 @md:px:8 pt:10 @md:pt:14 pb:24"
+    >
+      <!-- Asymmetric Editorial Split Hero -->
+      <section data-sf="grid cols:1 @lg:cols:12 gap:8 @lg:gap:10 items:center">
+        <div data-sf="col gap:5 @lg:span:7">
+          <div data-sf="row wrap center gap:2">
+            <span data-sf="tag-chip primary">ZERO-BUILD NATIVE ESM</span>
+            <span data-sf="tag-chip">HTML OWNS STRUCTURE</span>
+            <span data-sf="tag-chip accent">0 KB HYDRATION</span>
+          </div>
+
+          <h1
+            data-sf="serif-display | m:0 text:4xl @md:text:6xl leading:tight font:bold"
+          >
+            HTML owns the tree. Scion grafts the state.
+          </h1>
+
+          <p data-sf="m:0 text:base @md:text:lg text:muted leading:relaxed max-w:2xl">
+            A love letter to Symfony, Twig, and Stimulus that stays 100% backend- and CSS-agnostic.
+            Fine-grained reactive bindings on existing DOM, keyed <code>&lt;template&gt;</code>
+            reconciliation, cancellable async tasks, and native <code>MutationObserver</code>
+            fragment swaps across 8 readable, zero-dependency native ES modules.
+          </p>
+
+          <div data-sf="row wrap center gap:3 pt:1" data-sc="site-chrome">
+            <a href="#showcase" data-sf="graft-btn solid | no-underline px:5 py:3">
+              Explore 10 Live Apps &rarr;
+            </a>
+            <a href="#lab" data-sf="graft-btn paper | no-underline px:5 py:3">
+              Open Graft Lab
+            </a>
+            <button
+              type="button"
+              data-sf="graft-btn paper | mono text:xs px:4 py:3"
+              data-sc-on="click->copyInstall"
+              data-sc-bind="text=copyText"
+              title="Copy install command"
+            >
+              npm install scionjs
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Interactive Hero Graft Specimen -->
+        <aside
+          data-sc="hero-graft"
+          data-sc-prop-initial="3"
+          data-sf="folio-card | col gap:4 p:6 @lg:span:5"
+          data-sc-bind="token.data-sf.featured=grafted; aria.busy=verify.pending"
+        >
+          <div data-sf="row between center gap:2 pb:3 border-b">
+            <div data-sf="col gap:0.5">
+              <span data-sf="mono text:xs text:muted">LIVE COMPONENT · data-sc="hero-graft"</span>
+              <strong data-sf="serif-display | text:xl" data-sc-bind="text=shootSummary">3 active shoots</strong>
+            </div>
+            <span data-sf="tag-chip primary" data-sc-bind="text=badgeLabel">Rootstock</span>
+          </div>
+
+          <div data-sf="row wrap center gap:2">
+            <button type="button" data-sf="graft-btn solid sm" data-sc-on="click->addShoot">
+              + Graft Shoot
+            </button>
+            <button type="button" data-sf="graft-btn paper sm" data-sc-on="click->pruneShoot">
+              - Prune
+            </button>
+            <button
+              type="button"
+              data-sf="graft-btn paper sm"
+              data-sc-on="click->toggleGraft"
+              data-sc-bind="aria.pressed=grafted"
+            >
+              Toggle Variant
+            </button>
+            <button
+              type="button"
+              data-sf="graft-btn copper sm"
+              data-sc-on="click->runCheck"
+              data-sc-bind="aria.busy=verify.pending"
+            >
+              Async Verify
+            </button>
+          </div>
+
+          <div data-sf="col gap:2 p:3.5 radius:md bg:surface-2 border text:xs mono">
+            <div data-sf="row between center">
+              <span data-sf="text:muted">verify.status</span>
+              <span data-sf="row center gap:1.5">
+                <span data-sf="status-dot" data-sc-bind="attr.data-state=verify.status"></span>
+                <span data-sc-bind="text=verify.data">Ready to verify</span>
+              </span>
+            </div>
+            <div data-sf="row between center">
+              <span data-sf="text:muted">targeted DOM updates</span>
+              <span data-sc-bind="text=domWrites">0</span>
+            </div>
+            <div data-sf="row between center">
+              <span data-sf="text:muted">innerHTML / inline style writes</span>
+              <span data-sf="text:primary font:bold">0 / 0</span>
+            </div>
+          </div>
+
+          <p data-sf="m:0 text:xs text:muted leading:relaxed">
+            Every toggle above syncs via <code>text=</code>, <code>aria.busy=</code>, and
+            <code>token.data-sf.featured=</code> with zero template re-renders and zero inline CSS.
+          </p>
+        </aside>
+      </section>
+
+      <!-- Section 1: 10 Unique Interactive Sub-Apps Specimen Folio -->
+      <section id="showcase" data-sc="specimen-showcase" data-sf="col gap:6">
+        <div data-sf="row wrap between end gap:4 pb:4 border-b">
+          <div data-sf="col gap:1.5 max-w:2xl">
+            <span data-sf="mono text:xs text:primary font:semibold">SPECIMEN INDEX · 10 STANDALONE APPS</span>
+            <h2 data-sf="serif-display | m:0 text:3xl @md:text:4xl font:bold">
+              Ten completely distinct worlds. Zero innerHTML.
+            </h2>
+            <p data-sf="m:0 text:sm text:muted leading:relaxed">
+              Every sub-app below is architected from scratch with StarfallCSS for presentation and
+              ScionJS for reactive state, keyed lists, async cancellation, and fragment swaps.
+            </p>
+          </div>
+
+          <div data-sf="row wrap center gap:2" role="group" aria-label="Filter sub-apps by surface polarity">
+            <span data-sf="mono text:xs text:muted pr:2" data-sc-bind="text=countLabel">10 of 10 sub-apps</span>
+            <button
+              type="button"
+              data-sf="tab-pill"
+              data-sc-arg-polarity="all"
+              data-sc-on="click->setFilter"
+              data-sc-bind="aria.selected=filterAll"
+            >
+              All (10)
+            </button>
+            <button
+              type="button"
+              data-sf="tab-pill"
+              data-sc-arg-polarity="light"
+              data-sc-on="click->setFilter"
+              data-sc-bind="aria.selected=filterLight"
+            >
+              Light Studio
+            </button>
+            <button
+              type="button"
+              data-sf="tab-pill"
+              data-sc-arg-polarity="dark"
+              data-sc-on="click->setFilter"
+              data-sc-bind="aria.selected=filterDark"
+            >
+              Dark Console
+            </button>
+          </div>
+        </div>
+
+        <div data-sf="grid cols:1 @lg:cols:12 gap:6 items:stretch">
+          <!-- Left: Numbered Editorial Ledger (Keyed <template> List) -->
+          <div
+            data-sf="folio-card | col overflow:hidden @lg:span:5"
+            data-sc-list="visibleApps"
+            data-sc-key="id"
+          >
+            <template>
+              <button
+                type="button"
+                data-sf="ledger-row"
+                data-sc-bind="aria.selected=item.selected"
+                data-sc-on="click->selectApp"
+              >
+                <div data-sf="row center gap:3 min-w:0">
+                  <span data-sf="mono text:xs text:muted shrink:0" data-sc-bind="text=item.num"></span>
+                  <div data-sf="col gap:0.5 min-w:0">
+                    <strong data-sf="text:sm font:bold tracking:tight" data-sc-bind="text=item.name"></strong>
+                    <span data-sf="text:xs text:muted truncate" data-sc-bind="text=item.category"></span>
+                  </div>
+                </div>
+                <span data-sf="mono text:xs text:muted shrink:0" data-sc-bind="text=item.polarity"></span>
+              </button>
+            </template>
+          </div>
+
+          <!-- Right: Live Selected Specimen Plate -->
+          <article
+            data-sf="specimen-plate | @lg:span:7"
+            data-sc-bind="attr.data-specimen=selected.id"
+          >
+            <div data-sf="row wrap between center gap:2">
+              <div data-sf="row center gap:2.5">
+                <span data-sf="mono text:sm font:bold opacity:80" data-sc-bind="text=selected.num"></span>
+                <span data-sf="mono text:xs uppercase tracking:wider opacity:75" data-sc-bind="text=selected.polarityLabel"></span>
+              </div>
+              <div data-sf="row center gap:1.5">
+                <button
+                  type="button"
+                  data-sf="graft-btn paper xs"
+                  data-sc-on="click->stepPrev"
+                  aria-label="Previous sub-app"
+                >
+                  &larr; Prev
+                </button>
+                <button
+                  type="button"
+                  data-sf="graft-btn paper xs"
+                  data-sc-on="click->stepNext"
+                  aria-label="Next sub-app"
+                >
+                  Next &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div data-sf="col gap:3 my:auto py:4">
+              <span data-sf="mono text:xs uppercase tracking:widest opacity:75" data-sc-bind="text=selected.category"></span>
+              <h3 data-sf="serif-display | m:0 text:3xl @md:text:4xl font:bold leading:tight" data-sc-bind="text=selected.name"></h3>
+              <p data-sf="m:0 text:base font:semibold opacity:90" data-sc-bind="text=selected.headline"></p>
+              <p data-sf="m:0 text:sm leading:relaxed opacity:80 max-w:xl" data-sc-bind="text=selected.description"></p>
+
+              <div data-sf="row wrap gap:2 pt:2">
+                <span data-sf="px:3 py:1 radius:full border text:xs mono" data-sc-bind="text=selected.feature1"></span>
+                <span data-sf="px:3 py:1 radius:full border text:xs mono" data-sc-bind="text=selected.feature2"></span>
+                <span data-sf="px:3 py:1 radius:full border text:xs mono" data-sc-bind="text=selected.feature3"></span>
+              </div>
+            </div>
+
+            <div data-sf="row wrap between center gap:4 pt:4 border-t">
+              <span data-sf="mono text:xs opacity:75" data-sc-bind="text=selected.paletteLabel"></span>
+              <a
+                data-sf="graft-btn solid | no-underline px:5 py:2.5"
+                data-sc-bind="attr.href=selected.href; text=selected.cta"
+              >
+                Open Sub-App
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Graft Lab -->
+      <section id="lab" data-sc="graft-lab" data-sf="col gap:6">
+        <div data-sf="row wrap between end gap:4 pb:4 border-b">
+          <div data-sf="col gap:1.5 max-w:2xl">
+            <span data-sf="mono text:xs text:primary font:semibold">LIVE INTERACTIVE LAB</span>
+            <h2 data-sf="serif-display | m:0 text:3xl @md:text:4xl font:bold">
+              Verify every core mechanism in real time
+            </h2>
+            <p data-sf="m:0 text:sm text:muted leading:relaxed">
+              Four self-contained ScionJS demonstrations running directly on this page with zero
+              virtual DOM and zero build magic.
+            </p>
+          </div>
+
+          <div data-sf="row wrap gap:1.5 p:1 radius:lg bg:surface-2 border" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              data-sf="tab-pill"
+              data-sc-arg-tab="signals"
+              data-sc-on="click->selectTab"
+              data-sc-bind="aria.selected=isSignals"
+            >
+              1. Signals
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-sf="tab-pill"
+              data-sc-arg-tab="lists"
+              data-sc-on="click->selectTab"
+              data-sc-bind="aria.selected=isLists"
+            >
+              2. Keyed &lt;template&gt;
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-sf="tab-pill"
+              data-sc-arg-tab="async"
+              data-sc-on="click->selectTab"
+              data-sc-bind="aria.selected=isAsync"
+            >
+              3. Async Cancel
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-sf="tab-pill"
+              data-sc-arg-tab="swaps"
+              data-sc-on="click->selectTab"
+              data-sc-bind="aria.selected=isSwaps"
+            >
+              4. Fragment Swaps
+            </button>
+          </div>
+        </div>
+
+        <!-- Lab Panel 1: Fine-Grained Signals -->
+        <div data-sf="folio-card | p:6" data-sc-bind="show=isSignals">
+          <div data-sf="grid cols:1 @md:cols:2 gap:6 items:center">
+            <div data-sf="col gap:4">
+              <div data-sf="col gap:1.5">
+                <label for="lab-specimen-input" data-sf="text:xs font:semibold text:muted">
+                  Botanical Specimen Name (<code>value=specimenName</code>)
+                </label>
+                <input
+                  id="lab-specimen-input"
+                  type="text"
+                  data-sf="ui-input"
+                  data-sc-bind="value=specimenName"
+                  data-sc-on="input->onSpecimenInput"
+                />
+              </div>
+
+              <div data-sf="row wrap center gap:2">
+                <button type="button" data-sf="graft-btn paper sm" data-sc-on="click->decBatch">
+                  - Cuttings
+                </button>
+                <span data-sf="mono text:sm font:bold px:3" data-sc-bind="text=batchSize">4</span>
+                <button type="button" data-sf="graft-btn paper sm" data-sc-on="click->incBatch">
+                  + Cuttings
+                </button>
+                <button
+                  type="button"
+                  data-sf="graft-btn paper sm"
+                  data-sc-on="click->togglePromoted"
+                  data-sc-bind="aria.pressed=promoted"
+                >
+                  Promote Card
+                </button>
+              </div>
+            </div>
+
+            <article
+              data-sf="folio-card subtle | col gap:2.5 p:5"
+              data-sc-bind="token.data-sf.featured=promoted"
+            >
+              <span data-sf="mono text:xs text:primary">COMPUTED OUTPUT</span>
+              <h3 data-sf="serif-display | m:0 text:2xl" data-sc-bind="text=formattedHeader"></h3>
+              <p data-sf="m:0 text:xs text:muted">
+                Typing updates only the heading text node above. Promoting toggles
+                <code>featured</code> inside <code>data-sf</code> while preserving all static tokens.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Lab Panel 2: Keyed <template> List Reconciliation -->
+        <div data-sf="folio-card | col gap:5 p:6" data-sc-bind="show=isLists">
+          <div data-sf="row wrap between center gap:3">
+            <form data-sf="row wrap center gap:2" data-sc-on="submit.prevent->addKeyedItem">
+              <input
+                type="text"
+                placeholder="Add cultivar..."
+                aria-label="New cultivar name"
+                data-sf="ui-input | w:56"
+                data-sc-bind="value=newItemName"
+                data-sc-on="input->onNewItemInput"
+              />
+              <button type="submit" data-sf="graft-btn solid sm">Prepend Keyed Row</button>
+            </form>
+
+            <div data-sf="row center gap:3">
+              <span data-sf="mono text:xs text:muted" data-sc-bind="text=listSummary"></span>
+              <button type="button" data-sf="graft-btn paper sm" data-sc-on="click->reverseList">
+                Reverse Order (LIS)
+              </button>
+            </div>
+          </div>
+
+          <ul
+            data-sf="col gap:2 m:0 p:0 list:none"
+            data-sc-list="keyedItems"
+            data-sc-key="id"
+          >
+            <template>
+              <li data-sf="row wrap between center gap:3 px:4 py:3 radius:md bg:surface-2 border">
+                <div data-sf="row center gap:3">
+                  <span data-sf="tag-chip" data-sc-bind="text=$key"></span>
+                  <strong data-sf="text:sm" data-sc-bind="text=item.name"></strong>
+                  <span data-sf="text:xs text:muted" data-sc-bind="text=item.zone"></span>
+                </div>
+                <div data-sf="row center gap:2">
+                  <span data-sf="mono text:xs px:2" data-sc-bind="text=item.count"></span>
+                  <button type="button" data-sf="graft-btn paper xs" data-sc-on="click->bumpItem">
+                    +1
+                  </button>
+                  <button type="button" data-sf="graft-btn paper xs" data-sc-on="click->removeItem">
+                    Remove
+                  </button>
+                </div>
+              </li>
+            </template>
+          </ul>
+        </div>
+
+        <!-- Lab Panel 3: Async Cancellation Concurrency -->
+        <div data-sf="folio-card | col gap:5 p:6" data-sc-bind="show=isAsync">
+          <div data-sf="row wrap between center gap:3">
+            <div data-sf="row wrap center gap:1.5" role="group" aria-label="Concurrency mode">
+              <button
+                type="button"
+                data-sf="tab-pill"
+                data-sc-arg-mode="latest"
+                data-sc-on="click->setMode"
+                data-sc-bind="aria.selected=isLatest"
+              >
+                mode: latest
+              </button>
+              <button
+                type="button"
+                data-sf="tab-pill"
+                data-sc-arg-mode="drop"
+                data-sc-on="click->setMode"
+                data-sc-bind="aria.selected=isDrop"
+              >
+                mode: drop
+              </button>
+              <button
+                type="button"
+                data-sf="tab-pill"
+                data-sc-arg-mode="enqueue"
+                data-sc-on="click->setMode"
+                data-sc-bind="aria.selected=isEnqueue"
+              >
+                mode: enqueue
+              </button>
+            </div>
+
+            <div data-sf="row center gap:2">
+              <button
+                type="button"
+                data-sf="graft-btn solid sm"
+                data-sc-on="click->fireRequest"
+              >
+                Fire 650ms Request
+              </button>
+              <button
+                type="button"
+                data-sf="graft-btn paper sm"
+                data-sc-on="click->cancelActive"
+                data-sc-bind="attr.disabled=!activePending"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <div data-sf="row wrap between center gap:3 px:4 py:3 radius:md bg:surface-2 border text:xs mono">
+            <span data-sf="row center gap:2">
+              <span data-sf="status-dot" data-sc-bind="attr.data-state=activeStatus"></span>
+              <strong data-sc-bind="text=activeStatus">idle</strong>
+              <span data-sf="text:muted" data-sc-bind="text=activeData"></span>
+            </span>
+            <span data-sf="text:primary font:semibold" data-sc-bind="text=activeStats"></span>
+          </div>
+
+          <ul data-sf="col gap:1.5 m:0 p:0 list:none" data-sc-list="asyncLog" data-sc-key="id">
+            <template>
+              <li data-sf="row between center px:3.5 py:2 radius:md bg:surface-2 text:xs mono">
+                <span data-sc-bind="text=item.label"></span>
+                <span data-sf="row center gap:1.5">
+                  <span data-sf="status-dot" data-sc-bind="attr.data-state=item.state"></span>
+                  <span data-sc-bind="text=item.state"></span>
+                </span>
+              </li>
+            </template>
+          </ul>
+        </div>
+
+        <!-- Lab Panel 4: Native MutationObserver Fragment Swaps -->
+        <div data-sf="folio-card | col gap:5 p:6" data-sc-bind="show=isSwaps">
+          <div data-sf="row wrap between center gap:3">
+            <div data-sf="row wrap center gap:2">
+              <button type="button" data-sf="graft-btn solid sm" data-sc-on="click->swapToA">
+                Swap Fragment A (Counter)
+              </button>
+              <button type="button" data-sf="graft-btn copper sm" data-sc-on="click->swapToB">
+                Swap Fragment B (Async Ping)
+              </button>
+              <button type="button" data-sf="graft-btn paper sm" data-sc-on="click->swapToC">
+                Swap Fragment C (Live Note)
+              </button>
+              <button type="button" data-sf="graft-btn paper sm" data-sc-on="click->clearSwap">
+                Clear Host
+              </button>
+            </div>
+            <span data-sf="mono text:xs text:muted">
+              Active island: <strong data-sc-bind="text=activeFrag">none</strong>
+            </span>
+          </div>
+
+          <div data-sc-ref="swapHost" data-sf="swap-stage">
+            <p data-sf="m:0 text:xs text:muted">
+              Choose a fragment above. ScionJS connects incoming <code>[data-sc]</code> islands and
+              aborts tasks inside outgoing fragments automatically via <code>MutationObserver</code>.
+            </p>
+          </div>
+
+          <!-- Inert server-fragment fixtures -->
+          <template data-sc-ref="fragA">
+            <div data-sc="frag-counter" data-sf="row between center gap:4">
+              <div data-sf="col gap:0.5">
+                <span data-sf="mono text:xs text:primary">MOUNTED: data-sc="frag-counter"</span>
+                <strong data-sf="text:lg" data-sc-bind="text=n">1</strong>
+              </div>
+              <button type="button" data-sf="graft-btn solid sm" data-sc-on="click->bump">
+                Increment Swapped Island
+              </button>
+            </div>
+          </template>
+
+          <template data-sc-ref="fragB">
+            <div data-sc="frag-ping" data-sf="row wrap between center gap:4">
+              <div data-sf="col gap:0.5">
+                <span data-sf="mono text:xs text:accent">MOUNTED: data-sc="frag-ping"</span>
+                <span data-sf="mono text:xs" data-sc-bind="text=ping.data"></span>
+              </div>
+              <button
+                type="button"
+                data-sf="graft-btn copper sm"
+                data-sc-on="click->send"
+                data-sc-bind="aria.busy=ping.pending"
+              >
+                Start 900ms Ping
+              </button>
+            </div>
+          </template>
+
+          <template data-sc-ref="fragC">
+            <div data-sc="frag-note" data-sf="col gap:2">
+              <div data-sf="row between center">
+                <span data-sf="mono text:xs text:primary">MOUNTED: data-sc="frag-note"</span>
+                <span data-sf="mono text:xs text:muted" data-sc-bind="text=chars"></span>
+              </div>
+              <input
+                type="text"
+                data-sf="ui-input"
+                aria-label="Swapped fragment note"
+                data-sc-bind="value=note"
+                data-sc-on="input->edit"
+              />
+            </div>
+          </template>
+
+          <ul data-sf="col gap:1 m:0 p:0 list:none" data-sc-list="swapHistory" data-sc-key="id">
+            <template>
+              <li data-sf="mono text:xs text:muted" data-sc-bind="text=item.summary"></li>
+            </template>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 3: 6-Attribute Surface & Core Restraints -->
+      <section id="architecture" data-sf="col gap:6">
+        <div data-sf="col gap:1.5 max-w:2xl pb:4 border-b">
+          <span data-sf="mono text:xs text:primary font:semibold">MEMORIZABLE IN 90 SECONDS</span>
+          <h2 data-sf="serif-display | m:0 text:3xl @md:text:4xl font:bold">
+            Six HTML5 attributes. Zero hidden runtime magic.
+          </h2>
+        </div>
+
+        <div data-sf="grid cols:1 @md:cols:2 @lg:cols:3 gap:4">
+          <article data-sf="folio-card | col gap:2 p:5">
+            <code data-sf="mono text:sm font:bold text:primary">data-sc="name"</code>
+            <p data-sf="m:0 text:sm text:muted leading:relaxed">
+              Declares a donut-scoped component island. Nested components never bleed into parent
+              bindings or refs.
+            </p>
+          </article>
+          <article data-sf="folio-card | col gap:2 p:5">
+            <code data-sf="mono text:sm font:bold text:primary">data-sc-prop-*</code>
+            <p data-sf="m:0 text:sm text:muted leading:relaxed">
+              Typed props coerced and validated on mount (or structured JSON via
+              <code>&lt;script data-sc-props&gt;</code>).
+            </p>
+          </article>
+          <article data-sf="folio-card | col gap:2 p:5">
+            <code data-sf="mono text:sm font:bold text:primary">data-sc-bind="target=path"</code>
+            <p data-sf="m:0 text:sm text:muted leading:relaxed">
+              Fine-grained bindings (<code>text</code>, <code>value</code>, <code>show</code>,
+              <code>attr.*</code>, <code>aria.*</code>, <code>class.*</code>,
+              <code>token.*.*</code>, <code>prop.*</code>). No <code>eval</code>.
+            </p>
+          </article>
+          <article data-sf="folio-card | col gap:2 p:5">
+            <code data-sf="mono text:sm font:bold text:primary">data-sc-on="ev-&gt;action"</code>
+            <p data-sf="m:0 text:sm text:muted leading:relaxed">
+              Declarative event wiring with clean modifiers (<code>.prevent</code>,
+              <code>.stop</code>, <code>.enter</code>, <code>.escape</code>) and typed
+              <code>data-sc-arg-*</code> payloads.
+            </p>
+          </article>
+          <article data-sf="folio-card | col gap:2 p:5">
+            <code data-sf="mono text:sm font:bold text:primary">data-sc-ref="name"</code>
+            <p data-sf="m:0 text:sm text:muted leading:relaxed">
+              Contract-declared DOM references with automatic tag verification (for example
+              <code>&lt;dialog&gt;</code> or <code>&lt;input&gt;</code>) and TypeScript inference.
+            </p>
+          </article>
+          <article data-sf="folio-card | col gap:2 p:5">
+            <code data-sf="mono text:sm font:bold text:primary">data-sc-list + data-sc-key</code>
+            <p data-sf="m:0 text:sm text:muted leading:relaxed">
+              Keyed <code>&lt;template&gt;</code> reconciliation using LIS minimal moves and
+              in-place SSR adoption via <code>data-sc-item-key</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4: AI-Agent Introspection -->
+      <section id="agents" data-sc="live-snapshot-card" data-sf="col gap:6">
+        <div data-sf="row wrap between end gap:4 pb:4 border-b">
+          <div data-sf="col gap:1.5 max-w:2xl">
+            <span data-sf="mono text:xs text:primary font:semibold">BUILT FOR HUMANS &amp; AI AGENTS</span>
+            <h2 data-sf="serif-display | m:0 text:3xl @md:text:4xl font:bold">
+              Deeply introspectable. Near-zero ambiguity.
+            </h2>
+            <p data-sf="m:0 text:sm text:muted leading:relaxed">
+              Explicit contracts, fail-loud typo hints (<code>SC001</code> to <code>SC010</code>),
+              static HTML/Twig verification, and deterministic JSON runtime snapshots eliminate
+              guesswork.
+            </p>
+          </div>
+          <button type="button" data-sf="graft-btn solid sm" data-sc-on="click->capture">
+            Capture Live Snapshot
+          </button>
+        </div>
+
+        <div data-sf="grid cols:1 @lg:cols:12 gap:6">
+          <div data-sf="col gap:3 @lg:span:5">
+            <article data-sf="folio-card | col gap:1.5 p:4.5">
+              <strong data-sf="text:sm">1. Static Cross-File Contract Audit</strong>
+              <p data-sf="m:0 text:xs text:muted leading:relaxed">
+                Verifies every HTML/Twig attribute against JS/TS component contracts and blocks
+                <code>innerHTML</code> or inline <code>.style</code> regressions.
+              </p>
+              <code data-sf="mono text:xs text:primary">npx scion check --strict --json</code>
+            </article>
+            <article data-sf="folio-card | col gap:1.5 p:4.5">
+              <strong data-sf="text:sm">2. Compact Agent Context Budget</strong>
+              <p data-sf="m:0 text:xs text:muted leading:relaxed">
+                Summarizes every registered component's props, refs, state, actions, and events in
+                one line per component.
+              </p>
+              <code data-sf="mono text:xs text:primary">npx scion context --compact</code>
+            </article>
+            <article data-sf="folio-card | col gap:1.5 p:4.5">
+              <strong data-sf="text:sm">3. Runtime Causal Snapshot</strong>
+              <p data-sf="m:0 text:xs text:muted leading:relaxed">
+                Call <code>app.inspect()</code> in any browser or test to read the full component
+                tree, live signals, tasks, and diagnostics.
+              </p>
+              <code data-sf="mono text:xs text:primary">app.inspect() / app.getTrace()</code>
+            </article>
+          </div>
+
+          <div data-sf="code-frame | @lg:span:7">
+            <div data-sf="@bar">
+              <span data-sc-bind="text=summary">Live app.inspect() output</span>
+              <span>JSON</span>
+            </div>
+            <pre data-sf="@body" data-sc-bind="text=preview"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Zero-Build, Symfony / Twig & StarfallCSS -->
+      <section id="integration" data-sc="integration-hub" data-sf="col gap:6">
+        <div data-sf="row wrap between end gap:4 pb:4 border-b">
+          <div data-sf="col gap:1.5 max-w:2xl">
+            <span data-sf="mono text:xs text:primary font:semibold">DROP INTO ANY STACK</span>
+            <h2 data-sf="serif-display | m:0 text:3xl @md:text:4xl font:bold">
+              Native ESM today. Symfony AssetMapper native.
+            </h2>
+          </div>
+
+          <div data-sf="row wrap gap:1.5 p:1 radius:lg bg:surface-2 border" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              data-sf="tab-pill"
+              data-sc-arg-tab="importmap"
+              data-sc-on="click->select"
+              data-sc-bind="aria.selected=isImportmap"
+            >
+              Import Map
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-sf="tab-pill"
+              data-sc-arg-tab="symfony"
+              data-sc-on="click->select"
+              data-sc-bind="aria.selected=isSymfony"
+            >
+              Symfony + Twig
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-sf="tab-pill"
+              data-sc-arg-tab="fragments"
+              data-sc-on="click->select"
+              data-sc-bind="aria.selected=isFragments"
+            >
+              Turbo / HTMX
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-sf="tab-pill"
+              data-sc-arg-tab="starfall"
+              data-sc-on="click->select"
+              data-sc-bind="aria.selected=isStarfall"
+            >
+              StarfallCSS
+            </button>
+          </div>
+        </div>
+
+        <div data-sf="code-frame">
+          <div data-sf="@bar">
+            <span data-sc-bind="text=filename"></span>
+            <button
+              type="button"
+              data-sf="graft-btn paper xs"
+              data-sc-on="click->copy"
+              data-sc-bind="text=copyLabel"
+            >
+              Copy Snippet
+            </button>
+          </div>
+          <pre data-sf="@body" data-sc-bind="text=code"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer data-sf="border-t bg:surface">
+      <div
+        data-sf="row wrap between center gap:4 w:full max-w:7xl mx:auto px:4 @md:px:8 py:8 text:xs text:muted"
+      >
+        <div data-sf="row wrap center gap:2.5">
+          <img src="./favicon.svg" alt="" width="20" height="20" />
+          <strong data-sf="text:fg">ScionJS</strong>
+          <span>HTML owns structure. CSS owns presentation. JS owns state-to-DOM sync.</span>
+        </div>
+        <div data-sf="row wrap center gap:4">
+          <a
+            href="https://github.com/WilliamSmithEdward/ScionJS"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-sf="text:primary font:semibold no-underline hover:underline"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://github.com/WilliamSmithEdward/StarfallCSS"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-sf="text:primary font:semibold no-underline hover:underline"
+          >
+            StarfallCSS
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./app/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScionJS Zero-Build Import Map Example</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 42rem;
+        margin: 3rem auto;
+        padding: 0 1.25rem;
+        background: #f7f4ee;
+        color: #1c1b18;
+      }
+      .card {
+        background: #fffdf9;
+        border: 1px solid #d8cfc0;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+      }
+      .row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .done {
+        text-decoration: line-through;
+        opacity: 0.6;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e3dbcc;
+        border-radius: 0.4rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "scionjs": "../../src/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="card" data-sc="zero-build-tasks">
+      <h1>Zero-Build Native ESM Example</h1>
+      <p>No bundler, no transpiler, no JSX, no innerHTML, no inline styles.</p>
+
+      <form class="row" data-sc-on="submit.prevent->addTask">
+        <input
+          type="text"
+          placeholder="Add a task..."
+          aria-label="New task"
+          data-sc-bind="value=draft"
+          data-sc-on="input->onDraft"
+        />
+        <button type="submit">Add</button>
+        <button type="button" data-sc-on="click->reverse">Reverse</button>
+      </form>
+
+      <p><strong data-sc-bind="text=summary"></strong></p>
+
+      <ul data-sc-list="tasks" data-sc-key="id">
+        <template>
+          <li>
+            <span data-sc-bind="text=item.title; class.done=item.done"></span>
+            <div class="row">
+              <button type="button" data-sc-on="click->toggle">Toggle</button>
+              <button type="button" data-sc-on="click->remove">Remove</button>
+            </div>
+          </li>
+        </template>
+      </ul>
+    </main>
+
+    <script type="module">
+      import { computed, createApp, defineComponent, signal } from 'scionjs';
+
+      const ZeroBuildTasks = defineComponent({
+        name: 'zero-build-tasks',
+        setup() {
+          let seq = 3;
+          const draft = signal('');
+          const tasks = signal([
+            { id: 't1', title: 'Serve native ESM via importmap', done: true },
+            { id: 't2', title: 'Verify keyed <template> moves', done: false },
+          ]);
+
+          const summary = computed(() => {
+            const done = tasks.value.filter((t) => t.done).length;
+            return `${done} of ${tasks.value.length} complete`;
+          });
+
+          return {
+            state: { draft, tasks, summary },
+            actions: {
+              onDraft(ev) {
+                draft.value = ev.currentTarget.value;
+              },
+              addTask() {
+                const title = draft.peek().trim();
+                if (!title) return;
+                tasks.update((list) => [{ id: `t${seq++}`, title, done: false }, ...list]);
+                draft.value = '';
+              },
+              toggle(_ev, { key }) {
+                tasks.update((list) =>
+                  list.map((t) => (t.id === key ? { ...t, done: !t.done } : t))
+                );
+              },
+              remove(_ev, { key }) {
+                tasks.update((list) => list.filter((t) => t.id !== key));
+              },
+              reverse() {
+                tasks.update((list) => [...list].reverse());
+              },
+            },
+          };
+        },
+      });
+
+      createApp({ components: [ZeroBuildTasks] }).start();
+    </script>
+  </body>
+</html>

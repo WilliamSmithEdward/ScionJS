@@ -1,0 +1,141 @@
+@import "starfall:ui";
+
+@theme {
+  $color.bg: #e7e4dd;
+  $color.surface: #f7f5ef;
+  $color.surface-2: #dedad1;
+  $color.surface-3: #d2cdc2;
+  $color.fg: #141413;
+  $color.muted: #4b4944;
+  $color.subtle: #66635c;
+  $color.border: #b5b0a4;
+  $color.primary: #141413;
+  $color.on-primary: #f7f5ef;
+  $color.accent: #b31f17;
+  $color.on-accent: #f7f5ef;
+  $color.danger: #b91c1c;
+  $font.sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  $font.mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@template foundry-shell {
+  @block layout {
+    min-height: 100vh;
+    background: $color.bg;
+    color: $color.fg;
+    font-family: $font.sans;
+  }
+}
+
+@template galley-sheet {
+  @block surface {
+    background: $color.surface;
+    border: 1px solid $color.fg;
+    border-top: 4px solid $color.accent;
+    border-radius: 0.15rem;
+  }
+}
+
+@template proof-specimen {
+  @block typography {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 2.25rem;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: $color.fg;
+    transition: font-size 160ms ease, letter-spacing 160ms ease, color 160ms ease;
+    word-break: break-word;
+  }
+
+  @variant sz-md {
+    font-size: 2.25rem;
+  }
+
+  @variant sz-lg {
+    font-size: 3.15rem;
+  }
+
+  @variant sz-xl {
+    font-size: 4.1rem;
+  }
+
+  @variant italic {
+    font-style: italic;
+  }
+
+  @variant wide {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @variant vermilion {
+    color: $color.accent;
+  }
+
+  @variant mono-cut {
+    font-family: $font.mono;
+  }
+}
+
+@template foundry-btn extends ui-btn {
+  @block layout {
+    @parent;
+    --sf-btn-radius: 0.15rem;
+  }
+
+  @block surface {
+    @parent;
+    font-family: $font.mono;
+    font-weight: 600;
+  }
+
+  @variant ink {
+    background: $color.fg;
+    color: $color.surface;
+    border-color: $color.fg;
+  }
+
+  @variant vermilion {
+    background: $color.accent;
+    color: $color.on-accent;
+    border-color: $color.accent;
+  }
+
+  @variant lead {
+    background: $color.surface;
+    color: $color.fg;
+    border: 1px solid $color.border;
+
+    &:is([aria-pressed="true"], [data-pressed="true"]) {
+      background: $color.fg;
+      color: $color.surface;
+      border-color: $color.fg;
+    }
+  }
+}
+
+@template sort-cell {
+  @block layout {
+    @apply col center middle gap:1 p:3 border cursor:pointer transition;
+    background: $color.surface;
+    border-color: $color.border;
+    color: $color.fg;
+  }
+
+  &:hover {
+    background: $color.fg;
+    color: $color.surface;
+    border-color: $color.fg;
+  }
+}
+
+@template foundry-dialog extends ui-dialog {
+  @block surface {
+    @parent;
+    background: $color.surface;
+    color: $color.fg;
+    border: 1px solid $color.fg;
+    width: min(94vw, 54rem);
+    max-width: 54rem;
+  }
+}

@@ -1,0 +1,126 @@
+@import "starfall:ui";
+
+@theme {
+  $color.bg: #f1f0ec;
+  $color.surface: #fafaf7;
+  $color.surface-2: #e5e3dc;
+  $color.surface-3: #d8d5cc;
+  $color.fg: #18181b;
+  $color.muted: #52525b;
+  $color.subtle: #71717a;
+  $color.border: #c8c5bc;
+  $color.primary: #be123c;
+  $color.on-primary: #ffffff;
+  $color.accent: #9a4106;
+  $color.on-accent: #ffffff;
+  $color.danger: #b91c1c;
+  $font.sans: 'IBM Plex Sans', system-ui, sans-serif;
+  $font.mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@theme dark {
+  $color.bg: #0a0708;
+  $color.surface: #140c0e;
+  $color.surface-2: #1f1114;
+  $color.surface-3: #2b161b;
+  $color.fg: #f4e2d6;
+  $color.muted: #c29d95;
+  $color.subtle: #96716a;
+  $color.border: #4a1f28;
+  $color.primary: #f43f5e;
+  $color.on-primary: #140608;
+  $color.accent: #f59e0b;
+  $color.on-accent: #1a1004;
+  $color.danger: #ff4d6d;
+}
+
+@template darkroom-shell {
+  @block layout {
+    min-height: 100vh;
+    background: $color.bg;
+    color: $color.fg;
+    font-family: $font.sans;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+}
+
+@template tray-card {
+  @block surface {
+    background: $color.surface;
+    border: 1px solid $color.border;
+    border-radius: 0.35rem;
+  }
+}
+
+@template darkroom-btn extends ui-btn {
+  @block layout {
+    @parent;
+    --sf-btn-radius: 0.25rem;
+  }
+
+  @block surface {
+    @parent;
+    font-family: $font.mono;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  @variant ruby {
+    background: $color.primary;
+    color: $color.on-primary;
+    border-color: $color.primary;
+  }
+
+  @variant matte {
+    background: $color.surface-2;
+    color: $color.fg;
+    border: 1px solid $color.border;
+
+    &:is([aria-pressed="true"], [data-pressed="true"]) {
+      background: $color.primary;
+      color: $color.on-primary;
+      border-color: $color.primary;
+    }
+  }
+}
+
+@template film-frame {
+  @block surface {
+    @apply col between gap:2 p:3.5 border cursor:pointer transition;
+    background: $color.surface-2;
+    border-color: $color.border;
+    border-top-style: dashed;
+    border-bottom-style: dashed;
+    border-radius: 0.2rem;
+  }
+
+  @variant keeper {
+    border-color: $color.primary;
+    box-shadow: inset 0 0 0 1px $color.primary;
+  }
+
+  @state selected {
+    background: $color.primary | alpha(16%);
+    border-color: $color.primary;
+  }
+}
+
+@template bath-meter {
+  @block layout {
+    width: 100%;
+    height: 0.75rem;
+    accent-color: $color.primary;
+  }
+}
+
+@template darkroom-dialog extends ui-dialog {
+  @block surface {
+    @parent;
+    background: $color.surface;
+    color: $color.fg;
+    border: 1px solid $color.border;
+    width: min(94vw, 54rem);
+    max-width: 54rem;
+  }
+}

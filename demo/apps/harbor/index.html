@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HARBOR | North Atlantic Maritime Lock &amp; Tide Ledger · ScionJS</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-sf="harbor-shell">
+    <header data-sf="border-b bg:surface">
+      <div data-sf="row wrap between center gap:3 max-w:7xl mx:auto px:4 @md:px:8 py:3.5">
+        <div data-sf="row center gap:3">
+          <a href="../../index.html" data-sf="harbor-btn steel xs | no-underline">&larr; ScionJS</a>
+          <div data-sf="col gap:0.5">
+            <span data-sf="mono text:xs text:primary font:bold">07 · NORTH ATLANTIC SEA-LOCK CONTROL</span>
+            <h1 data-sf="m:0 text:xl font:bold tracking:tight">HARBOR Lock Interlock &amp; Tide Ledger</h1>
+          </div>
+        </div>
+
+        <div data-sf="row wrap center gap:2">
+          <div data-sc="scion-source-viewer">
+            <button type="button" data-sf="harbor-btn steel xs" data-sc-on="click->open">Source</button>
+            <dialog data-sc-ref="dialog" data-sf="harbor-dialog | p:0" data-sc-on="click->backdropClose">
+              <div data-sf="row wrap between center gap:2 px:5 py:3.5 border-b">
+                <strong data-sf="mono text:sm text:primary" data-sc-bind="text=activeFilename"></strong>
+                <div data-sf="row center gap:1.5">
+                  <button type="button" data-sf="harbor-btn steel xs" data-sc-arg-tab="js" data-sc-on="click->selectTab" data-sc-bind="aria.pressed=isJs">js</button>
+                  <button type="button" data-sf="harbor-btn steel xs" data-sc-arg-tab="html" data-sc-on="click->selectTab" data-sc-bind="aria.pressed=isHtml">html</button>
+                  <button type="button" data-sf="harbor-btn steel xs" data-sc-arg-tab="css" data-sc-on="click->selectTab" data-sc-bind="aria.pressed=isCss">sf.css</button>
+                  <button type="button" data-sf="harbor-btn buoy xs" data-sc-on="click->copyActive" data-sc-bind="text=copyLabel">Copy</button>
+                  <button type="button" data-sf="harbor-btn steel xs" data-sc-on="click->close">Close</button>
+                </div>
+              </div>
+              <pre data-sf="m:0 p:5 mono text:xs leading:relaxed overflow:auto max-h:65vh bg:bg" data-sc-bind="text=activeCode"></pre>
+            </dialog>
+          </div>
+
+          <div data-sc="scion-inspector">
+            <button type="button" data-sf="harbor-btn buoy xs" data-sc-on="click->open">Inspect ScionJS</button>
+            <dialog data-sc-ref="dialog" data-sf="harbor-dialog | p:0" data-sc-on="click->backdropClose">
+              <div data-sf="row wrap between center gap:2 px:5 py:3.5 border-b">
+                <div data-sf="col gap:0.5">
+                  <strong data-sf="mono text:sm text:primary">HARBOR Live Inspector</strong>
+                  <span data-sf="mono text:xs text:muted" data-sc-bind="text=statsText"></span>
+                </div>
+                <div data-sf="row center gap:1.5">
+                  <button type="button" data-sf="harbor-btn steel xs" data-sc-on="click->refresh">Refresh</button>
+                  <button type="button" data-sf="harbor-btn buoy xs" data-sc-on="click->copyJson" data-sc-bind="text=copyLabel">Copy JSON</button>
+                  <button type="button" data-sf="harbor-btn steel xs" data-sc-on="click->close">Close</button>
+                </div>
+              </div>
+              <div data-sf="col gap:3 p:5 overflow:auto max-h:68vh">
+                <div data-sf="grid cols:1 @md:cols:2 gap:2.5" data-sc-list="instances" data-sc-key="id">
+                  <template>
+                    <article data-sf="bulkhead-card | col gap:1 p:3">
+                      <div data-sf="row between">
+                        <strong data-sf="mono text:xs text:primary" data-sc-bind="text=item.component"></strong>
+                        <span data-sf="mono text:xs text:muted" data-sc-bind="text=item.bindingsLabel"></span>
+                      </div>
+                      <span data-sf="mono text:xs text:muted" data-sc-bind="text=item.stateKeys"></span>
+                    </article>
+                  </template>
+                </div>
+                <pre data-sf="m:0 p:4 bg:bg border mono text:xs overflow:auto max-h:60" data-sc-bind="text=rawJson"></pre>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main data-sc="lock-console" data-sf="grid cols:1 @lg:cols:12 gap:6 max-w:7xl mx:auto px:4 @md:px:8 py:8">
+      <!-- Left: Hydraulic Lock Chamber Interlock State Machine -->
+      <section data-sf="bulkhead-card active-lock | col gap:5 p:6 @lg:span:7">
+        <div data-sf="row wrap between center gap:3 pb:3 border-b">
+          <div data-sf="col gap:0.5">
+            <span data-sf="mono text:xs text:primary font:bold">COMPUTED INTERLOCK INVARIANTS</span>
+            <h2 data-sf="m:0 text:xl font:bold">Chamber #2 Hydraulic Gates</h2>
+          </div>
+          <span data-sf="mono text:xs text:accent font:bold" data-sc-bind="text=waterLevelLabel"></span>
+        </div>
+
+        <div data-sf="grid cols:1 @sm:cols:2 gap:4">
+          <div data-sf="col gap:2.5 p:4 bg:surface-2 border">
+            <div data-sf="row between center">
+              <strong data-sf="mono text:xs">SEA GATE (LOWER · 2.0m)</strong>
+              <span data-sf="gate-badge" data-sc-bind="text=lowerState; attr.data-state=lowerState"></span>
+            </div>
+            <button
+              type="button"
+              data-sf="harbor-btn buoy sm"
+              data-sc-on="click->toggleLowerGate"
+              data-sc-bind="attr.disabled=!canToggleLower; text=lowerActionLabel"
+            ></button>
+          </div>
+
+          <div data-sf="col gap:2.5 p:4 bg:surface-2 border">
+            <div data-sf="row between center">
+              <strong data-sf="mono text:xs">CANAL GATE (UPPER · 10.0m)</strong>
+              <span data-sf="gate-badge" data-sc-bind="text=upperState; attr.data-state=upperState"></span>
+            </div>
+            <button
+              type="button"
+              data-sf="harbor-btn buoy sm"
+              data-sc-on="click->toggleUpperGate"
+              data-sc-bind="attr.disabled=!canToggleUpper; text=upperActionLabel"
+            ></button>
+          </div>
+        </div>
+
+        <div data-sf="col gap:2.5 p:4 bg:surface-2 border">
+          <div data-sf="row between center mono text:xs">
+            <span>CHAMBER HEAD LEVEL</span>
+            <strong data-sf="text:accent" data-sc-bind="text=interlockNotice"></strong>
+          </div>
+          <progress data-sf="lock-meter" max="100" data-sc-bind="attr.value=levelPct"></progress>
+          <div data-sf="row wrap gap:2 pt:1">
+            <button
+              type="button"
+              data-sf="harbor-btn tide sm"
+              data-sc-on="click->fillChamber"
+              data-sc-bind="attr.disabled=!canFill; aria.busy=sluiceTask.pending"
+            >
+              Open Fill Culvert (to 10m)
+            </button>
+            <button
+              type="button"
+              data-sf="harbor-btn steel sm"
+              data-sc-on="click->drainChamber"
+              data-sc-bind="attr.disabled=!canDrain; aria.busy=sluiceTask.pending"
+            >
+              Open Drain Culvert (to 2m)
+            </button>
+          </div>
+        </div>
+
+        <!-- VHF Buoy Telemetry (mode: latest) -->
+        <div data-sf="col gap:3 pt:2 border-t">
+          <div data-sf="row wrap between center gap:2">
+            <span data-sf="mono text:xs text:primary font:bold">VHF TIDE &amp; SWELL SWEEP (MODE: LATEST)</span>
+            <span data-sf="mono text:xs text:muted" data-sc-bind="text=vhfStats"></span>
+          </div>
+          <div data-sf="row wrap gap:2">
+            <button type="button" data-sf="harbor-btn steel xs" data-sc-arg-buoy="skagerrak" data-sc-on="click->pollBuoy" data-sc-bind="aria.pressed=isSkagerrak">N-14 Skagerrak</button>
+            <button type="button" data-sf="harbor-btn steel xs" data-sc-arg-buoy="faroe" data-sc-on="click->pollBuoy" data-sc-bind="aria.pressed=isFaroe">W-08 Faroe Bank</button>
+            <button type="button" data-sf="harbor-btn steel xs" data-sc-arg-buoy="dogger" data-sc-on="click->pollBuoy" data-sc-bind="aria.pressed=isDogger">S-03 Dogger</button>
+          </div>
+          <div data-sf="p:3.5 bg:surface-2 border mono text:xs" data-sc-bind="text=vhfTask.data"></div>
+        </div>
+      </section>
+
+      <!-- Right: Keyed Vessel Lock Queue -->
+      <aside data-sf="bulkhead-card | col gap:4 p:6 @lg:span:5">
+        <div data-sf="row between center pb:3 border-b">
+          <div data-sf="col gap:0.5">
+            <span data-sf="mono text:xs text:primary font:bold">KEYED VESSEL APPROACH QUEUE</span>
+            <h2 data-sf="m:0 text:lg font:bold">Lock Passage Manifest</h2>
+          </div>
+          <button
+            type="button"
+            data-sf="harbor-btn buoy xs"
+            data-sc-on="click->clearLeadVessel"
+            data-sc-bind="attr.disabled=!canDispatchVessel"
+          >
+            Pass Lead Vessel
+          </button>
+        </div>
+
+        <p data-sf="m:0 text:xs text:muted" data-sc-bind="text=passageHint"></p>
+
+        <ol data-sf="col gap:2.5 m:0 p:0 list:none" data-sc-list="vessels" data-sc-key="id">
+          <template>
+            <li data-sf="row wrap between center gap:2 p:3.5 bg:surface-2 border">
+              <div data-sf="col gap:0.5">
+                <div data-sf="row center gap:2">
+                  <strong data-sf="mono text:xs text:primary" data-sc-bind="text=item.callsign"></strong>
+                  <strong data-sf="text:sm" data-sc-bind="text=item.name"></strong>
+                </div>
+                <span data-sf="mono text:xs text:muted" data-sc-bind="text=item.meta"></span>
+              </div>
+              <button type="button" data-sf="harbor-btn steel xs" data-sc-on="click->promoteVessel">
+                Priority
+              </button>
+            </li>
+          </template>
+        </ol>
+
+        <div data-sf="pt:3 border-t mono text:xs text:muted" data-sc-bind="text=transitsCompleted"></div>
+      </aside>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

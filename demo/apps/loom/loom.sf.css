@@ -1,0 +1,137 @@
+@import "starfall:ui";
+
+@theme {
+  $color.bg: #f1ece0;
+  $color.surface: #faf7f0;
+  $color.surface-2: #e7e0d0;
+  $color.surface-3: #dbd2be;
+  $color.fg: #18181b;
+  $color.muted: #524f46;
+  $color.subtle: #6d695e;
+  $color.border: #bfb6a3;
+  $color.primary: #1b49d4;
+  $color.on-primary: #faf7f0;
+  $color.accent: #c92d1e;
+  $color.on-accent: #faf7f0;
+  $color.danger: #b91c1c;
+  $font.sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  $font.mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@template loom-shell {
+  @block layout {
+    min-height: 100vh;
+    background: $color.bg;
+    color: $color.fg;
+    font-family: $font.sans;
+  }
+}
+
+@template bauhaus-frame {
+  @block surface {
+    background: $color.surface;
+    border: 2px solid $color.fg;
+    border-radius: 0;
+  }
+}
+
+@template loom-btn extends ui-btn {
+  @block layout {
+    @parent;
+    --sf-btn-radius: 0;
+  }
+
+  @block surface {
+    @parent;
+    border: 2px solid $color.fg;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  @variant ultramarine {
+    background: $color.primary;
+    color: $color.on-primary;
+  }
+
+  @variant vermilion {
+    background: $color.accent;
+    color: $color.on-accent;
+  }
+
+  @variant cotton {
+    background: $color.surface;
+    color: $color.fg;
+
+    &:is([aria-pressed="true"], [data-pressed="true"]) {
+      background: $color.fg;
+      color: $color.surface;
+    }
+  }
+}
+
+@template heddle-cell {
+  @block layout {
+    aspect-ratio: 1 / 1;
+    border: 1px solid $color.fg;
+    background: $color.surface;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 110ms ease;
+  }
+
+  @state pressed {
+    background: $color.fg;
+  }
+}
+
+@template cloth-cell {
+  @block layout {
+    aspect-ratio: 1 / 1;
+    border: 1px solid ($color.fg | alpha(25%));
+    background: $color.surface;
+  }
+
+  &[data-thread="ultramarine"] {
+    background: #1b49d4;
+  }
+  &[data-thread="vermilion"] {
+    background: #c92d1e;
+  }
+  &[data-thread="ochre"] {
+    background: #d48806;
+  }
+  &[data-thread="charcoal"] {
+    background: #18181b;
+  }
+  &[data-thread="linen"] {
+    background: #e6dcc8;
+  }
+}
+
+@template bobbin-dot {
+  @block surface {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid $color.fg;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  &[data-color="ultramarine"] { background: #1b49d4; }
+  &[data-color="vermilion"] { background: #c92d1e; }
+  &[data-color="ochre"] { background: #d48806; }
+  &[data-color="charcoal"] { background: #18181b; }
+  &[data-color="linen"] { background: #e6dcc8; }
+}
+
+@template loom-dialog extends ui-dialog {
+  @block surface {
+    @parent;
+    background: $color.surface;
+    color: $color.fg;
+    border: 2px solid $color.fg;
+    width: min(94vw, 54rem);
+    max-width: 54rem;
+  }
+}

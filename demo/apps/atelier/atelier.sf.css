@@ -1,0 +1,169 @@
+@import "starfall:ui";
+
+@theme {
+  $color.bg: #f4eee3;
+  $color.surface: #fcf9f3;
+  $color.surface-2: #ebe2d2;
+  $color.surface-3: #dfd3be;
+  $color.fg: #261e17;
+  $color.muted: #5d5145;
+  $color.subtle: #786a5c;
+  $color.border: #cfc1ab;
+  $color.primary: #1d4d8f;
+  $color.on-primary: #fcf9f3;
+  $color.accent: #b34822;
+  $color.on-accent: #fcf9f3;
+  $color.danger: #a6261d;
+  $font.sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  $font.mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@template atelier-body {
+  @block layout {
+    min-height: 100vh;
+    background: $color.bg;
+    color: $color.fg;
+    font-family: $font.sans;
+  }
+}
+
+@template atelier-serif {
+  @block typography {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@template kiln-tile {
+  @block surface {
+    background: $color.surface;
+    border: 1px solid $color.border;
+    box-shadow: inset 0 0 0 3px $color.surface, inset 0 0 0 4px ($color.border | alpha(55%));
+    border-radius: 0.75rem;
+  }
+
+  @variant cobalt {
+    border-color: $color.primary;
+    box-shadow: inset 0 0 0 3px $color.surface, inset 0 0 0 4px ($color.primary | alpha(45%));
+  }
+
+  @state busy {
+    border-color: $color.accent;
+  }
+}
+
+@template kiln-arch {
+  @block surface {
+    border-radius: 5rem 5rem 0.75rem 0.75rem;
+    background: linear-gradient(180deg, #efe4d2 0%, $color.surface 62%);
+    border: 2px solid $color.border;
+  }
+
+  &[data-state="firing"] {
+    background: linear-gradient(180deg, #f3cdb6 0%, #faebd9 55%, $color.surface 100%);
+    border-color: $color.accent;
+  }
+
+  &[data-state="complete"] {
+    background: linear-gradient(180deg, #d7e4f5 0%, $color.surface 62%);
+    border-color: $color.primary;
+  }
+}
+
+@template atelier-btn extends ui-btn {
+  @block layout {
+    @parent;
+    --sf-btn-radius: 0.45rem;
+  }
+
+  @block surface {
+    @parent;
+    font-weight: 600;
+  }
+
+  @variant cobalt {
+    background: $color.primary;
+    color: $color.on-primary;
+    border-color: $color.primary;
+  }
+
+  @variant clay {
+    background: $color.accent;
+    color: $color.on-accent;
+    border-color: $color.accent;
+  }
+
+  @variant bisque {
+    background: $color.surface;
+    color: $color.fg;
+    border: 1px solid $color.border;
+
+    &:is([aria-pressed="true"], [data-pressed="true"]) {
+      background: $color.primary;
+      color: $color.on-primary;
+      border-color: $color.primary;
+    }
+  }
+}
+
+@template ramp-row {
+  @block layout {
+    @apply row wrap between center gap:3 p:3.5 radius:md border transition;
+    background: $color.surface-2 | alpha(55%);
+    border-color: $color.border;
+  }
+
+  @variant peak {
+    background: $color.accent | alpha(12%);
+    border-color: $color.accent | alpha(50%);
+  }
+}
+
+@template glaze-sample {
+  @block surface {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 999px;
+    border: 3px solid $color.border;
+    box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.16), inset 5px 5px 10px rgba(255, 255, 255, 0.55);
+    transition: background-color 220ms ease, border-color 220ms ease;
+    background: #d8c8b0;
+  }
+
+  &[data-finish="majolica"] {
+    background: radial-gradient(circle at 32% 28%, #5e8fd1, #1d4d8f 72%);
+    border-color: #1d4d8f;
+  }
+  &[data-finish="celadon"] {
+    background: radial-gradient(circle at 32% 28%, #b9d2c1, #6b917d 74%);
+    border-color: #5a7e6b;
+  }
+  &[data-finish="sienna"] {
+    background: radial-gradient(circle at 32% 28%, #d98258, #9c3b1c 74%);
+    border-color: #9c3b1c;
+  }
+  &[data-finish="matte"] {
+    background: radial-gradient(circle at 32% 28%, #e4dac8, #b6a68d 74%);
+    border-color: #8c7c65;
+  }
+}
+
+@template kiln-progress {
+  @block layout {
+    width: 100%;
+    height: 0.7rem;
+    border-radius: 999px;
+    accent-color: $color.accent;
+  }
+}
+
+@template atelier-dialog extends ui-dialog {
+  @block surface {
+    @parent;
+    background: $color.surface;
+    color: $color.fg;
+    border: 1px solid $color.border;
+    width: min(94vw, 54rem);
+    max-width: 54rem;
+  }
+}

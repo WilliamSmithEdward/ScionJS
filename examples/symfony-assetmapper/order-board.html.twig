@@ -1,0 +1,43 @@
+{# Symfony AssetMapper + Twig SSR Adoption + Turbo Frame Example #}
+{# Run: php bin/console importmap:require scionjs #}
+
+<section
+  data-sc="order-board"
+  data-sc-prop-endpoint="{{ path('api_orders_search') }}"
+  data-sf="folio-card | col gap:4 p:6"
+>
+  <script type="application/json" data-sc-props>
+    {{ { initialOrders: orders }|json_encode|raw }}
+  </script>
+
+  <header data-sf="row wrap between center gap:3">
+    <h2 data-sf="m:0 text:xl">Dispatch Queue</h2>
+    <input
+      type="search"
+      placeholder="Search orders..."
+      data-sf="ui-input"
+      data-sc-ref="searchInput"
+      data-sc-bind="value=query; aria.busy=search.pending"
+      data-sc-on="input->onSearch"
+    />
+  </header>
+
+  <p data-sf="text:xs text:muted" data-sc-bind="text=statusLine"></p>
+
+  <ul data-sc-list="visibleOrders" data-sc-key="id" data-sf="col gap:2 m:0 p:0 list:none">
+    {# Pre-rendered by Twig: ScionJS adopts these exact DOM nodes in place! #}
+    {% for order in orders %}
+      <li data-sc-item-key="{{ order.id }}" data-sf="row between center p:3 border radius:md">
+        <strong data-sc-bind="text=item.reference">{{ order.reference }}</strong>
+        <span data-sc-bind="text=item.status">{{ order.status }}</span>
+      </li>
+    {% endfor %}
+
+    <template>
+      <li data-sf="row between center p:3 border radius:md">
+        <strong data-sc-bind="text=item.reference"></strong>
+        <span data-sc-bind="text=item.status"></span>
+      </li>
+    </template>
+  </ul>
+</section>

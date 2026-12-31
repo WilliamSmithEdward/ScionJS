@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATELIER | Florentine Ceramic Kiln &amp; Glaze Lab · ScionJS</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-sf="atelier-body">
+    <header data-sf="border-b bg:surface">
+      <div data-sf="row wrap between center gap:3 max-w:7xl mx:auto px:4 @md:px:8 py:4">
+        <div data-sf="row center gap:3">
+          <a href="../../index.html" data-sf="atelier-btn bisque xs | no-underline">&larr; ScionJS</a>
+          <div data-sf="col gap:0.5">
+            <span data-sf="mono text:xs text:primary font:semibold">01 · FLORENTINE STONEWARE STUDIO</span>
+            <h1 data-sf="atelier-serif | m:0 text:2xl font:bold">ATELIER Kiln &amp; Glaze Bench</h1>
+          </div>
+        </div>
+
+        <div data-sf="row wrap center gap:2">
+          <div data-sc="scion-source-viewer">
+            <button type="button" data-sf="atelier-btn bisque xs" data-sc-on="click->open">
+              View Source
+            </button>
+            <dialog data-sc-ref="dialog" data-sf="atelier-dialog | p:0" data-sc-on="click->backdropClose">
+              <div data-sf="row wrap between center gap:3 px:6 py:4 border-b">
+                <div data-sf="col gap:0.5">
+                  <strong data-sf="atelier-serif | text:xl" data-sc-bind="text=activeFilename"></strong>
+                  <span data-sf="mono text:xs text:muted" data-sc-bind="text=activeMetrics"></span>
+                </div>
+                <div data-sf="row center gap:1.5">
+                  <button type="button" data-sf="atelier-btn bisque xs" data-sc-arg-tab="js" data-sc-on="click->selectTab" data-sc-bind="aria.pressed=isJs">main.js</button>
+                  <button type="button" data-sf="atelier-btn bisque xs" data-sc-arg-tab="html" data-sc-on="click->selectTab" data-sc-bind="aria.pressed=isHtml">index.html</button>
+                  <button type="button" data-sf="atelier-btn bisque xs" data-sc-arg-tab="css" data-sc-on="click->selectTab" data-sc-bind="aria.pressed=isCss">atelier.sf.css</button>
+                  <button type="button" data-sf="atelier-btn cobalt xs" data-sc-on="click->copyActive" data-sc-bind="text=copyLabel">Copy Active File</button>
+                  <button type="button" data-sf="atelier-btn bisque xs" data-sc-on="click->close">Close</button>
+                </div>
+              </div>
+              <pre data-sf="m:0 p:5 mono text:xs leading:relaxed overflow:auto max-h:65vh bg:surface-2" data-sc-bind="text=activeCode"></pre>
+            </dialog>
+          </div>
+
+          <div data-sc="scion-inspector">
+            <button type="button" data-sf="atelier-btn cobalt xs" data-sc-on="click->open">
+              Inspect ScionJS
+            </button>
+            <dialog data-sc-ref="dialog" data-sf="atelier-dialog | p:0" data-sc-on="click->backdropClose">
+              <div data-sf="row wrap between center gap:3 px:6 py:4 border-b">
+                <div data-sf="col gap:0.5">
+                  <strong data-sf="atelier-serif | text:xl">ATELIER Runtime Snapshot</strong>
+                  <span data-sf="mono text:xs text:muted" data-sc-bind="text=statsText"></span>
+                </div>
+                <div data-sf="row center gap:2">
+                  <button type="button" data-sf="atelier-btn bisque xs" data-sc-on="click->refresh">Refresh</button>
+                  <button type="button" data-sf="atelier-btn cobalt xs" data-sc-on="click->copyJson" data-sc-bind="text=copyLabel">Copy JSON</button>
+                  <button type="button" data-sf="atelier-btn bisque xs" data-sc-on="click->close">Close</button>
+                </div>
+              </div>
+              <div data-sf="col gap:4 p:6 overflow:auto max-h:68vh">
+                <div data-sf="grid cols:1 @md:cols:2 gap:3" data-sc-list="instances" data-sc-key="id">
+                  <template>
+                    <article data-sf="kiln-tile | col gap:1 p:3.5">
+                      <div data-sf="row between center">
+                        <strong data-sf="mono text:xs text:primary" data-sc-bind="text=item.component"></strong>
+                        <span data-sf="mono text:xs text:muted" data-sc-bind="text=item.bindingsLabel"></span>
+                      </div>
+                      <span data-sf="mono text:xs text:muted" data-sc-bind="text=item.stateKeys"></span>
+                    </article>
+                  </template>
+                </div>
+                <pre data-sf="m:0 p:4 radius:md bg:surface-2 border mono text:xs overflow:auto max-h:60" data-sc-bind="text=rawJson"></pre>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main data-sc="kiln-bench" data-sf="grid cols:1 @lg:cols:12 gap:6 max-w:7xl mx:auto px:4 @md:px:8 py:8">
+      <!-- Left: Keyed Firing Ramp Schedule -->
+      <section data-sf="kiln-tile | col gap:5 p:6 @lg:span:7">
+        <div data-sf="row wrap between center gap:3 pb:3 border-b">
+          <div data-sf="col gap:0.5">
+            <span data-sf="mono text:xs text:accent font:semibold">KEYED &lt;TEMPLATE&gt; RECONCILIATION</span>
+            <h2 data-sf="atelier-serif | m:0 text:2xl">Electric Kiln Firing Curve</h2>
+          </div>
+          <div data-sf="row center gap:2">
+            <span data-sf="mono text:xs text:muted" data-sc-bind="text=scheduleSummary"></span>
+            <button type="button" data-sf="atelier-btn cobalt xs" data-sc-on="click->addSegment">
+              + Add Ramp
+            </button>
+          </div>
+        </div>
+
+        <p data-sf="m:0 text:xs text:muted leading:relaxed">
+          Reorder firing segments or edit target Celsius temperatures directly inside each row.
+          ScionJS moves DOM nodes with LIS reconciliation without recreating sibling inputs.
+        </p>
+
+        <ol data-sf="col gap:2.5 m:0 p:0 list:none" data-sc-list="segments" data-sc-key="id">
+          <template>
+            <li data-sf="ramp-row" data-sc-bind="token.data-sf.peak=item.isPeak">
+              <div data-sf="row center gap:3 min-w:0">
+                <span data-sf="mono text:xs font:bold text:primary" data-sc-bind="text=item.stepNum"></span>
+                <div data-sf="col gap:0.5">
+                  <strong data-sf="text:sm" data-sc-bind="text=item.label"></strong>
+                  <span data-sf="mono text:xs text:muted" data-sc-bind="text=item.rateLabel"></span>
+                </div>
+              </div>
+
+              <div data-sf="row wrap center gap:2">
+                <label data-sf="row center gap:1.5 mono text:xs text:muted">
+                  <span>°C</span>
+                  <input
+                    type="number"
+                    min="80"
+                    max="1300"
+                    step="10"
+                    data-sf="ui-input | w:24 py:1 px:2 mono text:xs"
+                    data-sc-bind="value=item.targetC"
+                    data-sc-on="input->updateTemp"
+                  />
+                </label>
+                <button type="button" data-sf="atelier-btn bisque xs" data-sc-on="click->moveUp" aria-label="Move segment up">
+                  &uarr;
+                </button>
+                <button type="button" data-sf="atelier-btn bisque xs" data-sc-on="click->moveDown" aria-label="Move segment down">
+                  &darr;
+                </button>
+                <button type="button" data-sf="atelier-btn bisque xs" data-sc-on="click->removeSegment">
+                  Drop
+                </button>
+              </div>
+            </li>
+          </template>
+        </ol>
+
+        <div data-sf="row wrap between center gap:3 pt:3 border-t text:xs mono">
+          <span>Peak cone estimate: <strong data-sf="text:accent" data-sc-bind="text=coneEstimate"></strong></span>
+          <span>Total kiln runtime: <strong data-sc-bind="text=totalHours"></strong></span>
+        </div>
+      </section>
+
+      <!-- Right: Glaze Chemistry & Drop-Locked Witness Cone Chamber -->
+      <aside data-sf="col gap:6 @lg:span:5">
+        <!-- Glaze Oxide Calculator -->
+        <section data-sf="kiln-tile cobalt | col gap:4 p:6">
+          <div data-sf="row between center gap:3">
+            <div data-sf="col gap:0.5">
+              <span data-sf="mono text:xs text:primary font:semibold">FINE-GRAINED OXIDE SIGNALS</span>
+              <h2 data-sf="atelier-serif | m:0 text:xl">Majolica Glaze Recipe</h2>
+            </div>
+            <div data-sf="glaze-sample" data-sc-bind="attr.data-finish=finishKey" aria-hidden="true"></div>
+          </div>
+
+          <div data-sf="row wrap gap:1.5">
+            <button type="button" data-sf="atelier-btn bisque xs" data-sc-arg-preset="majolica" data-sc-on="click->applyPreset">Cobalt Majolica</button>
+            <button type="button" data-sf="atelier-btn bisque xs" data-sc-arg-preset="celadon" data-sc-on="click->applyPreset">Lung-Chuan Celadon</button>
+            <button type="button" data-sf="atelier-btn bisque xs" data-sc-arg-preset="sienna" data-sc-on="click->applyPreset">Tuscan Sienna</button>
+            <button type="button" data-sf="atelier-btn bisque xs" data-sc-arg-preset="matte" data-sc-on="click->applyPreset">Bone Matte</button>
+          </div>
+
+          <div data-sf="col gap:3">
+            <label data-sf="col gap:1 text:xs">
+              <span data-sf="row between"><span>Silica (SiO2)</span><strong data-sf="mono" data-sc-bind="text=silicaPct"></strong></span>
+              <input type="range" min="30" max="75" data-sc-bind="value=silica" data-sc-on="input->setSilica" />
+            </label>
+            <label data-sf="col gap:1 text:xs">
+              <span data-sf="row between"><span>Alumina (Al2O3)</span><strong data-sf="mono" data-sc-bind="text=aluminaPct"></strong></span>
+              <input type="range" min="5" max="24" data-sc-bind="value=alumina" data-sc-on="input->setAlumina" />
+            </label>
+            <label data-sf="col gap:1 text:xs">
+              <span data-sf="row between"><span>Colorant Oxide (CoO / Fe2O3)</span><strong data-sf="mono" data-sc-bind="text=oxidePct"></strong></span>
+              <input type="range" min="0" max="12" data-sc-bind="value=oxide" data-sc-on="input->setOxide" />
+            </label>
+          </div>
+
+          <div data-sf="col gap:1.5 p:3.5 radius:md bg:surface-2 border text:xs mono">
+            <div data-sf="row between"><span>SiO2 : Al2O3 ratio</span><strong data-sc-bind="text=siAlRatio"></strong></div>
+            <div data-sf="row between"><span>Predicted surface</span><strong data-sf="text:primary" data-sc-bind="text=surfaceVerdict"></strong></div>
+            <div data-sf="row between"><span>Crazing fit</span><strong data-sc-bind="text=crazingFit"></strong></div>
+          </div>
+        </section>
+
+        <!-- Drop-Locked Witness Cone Chamber -->
+        <section
+          data-sf="kiln-arch | col gap:4 p:6 text:center"
+          data-sc-bind="attr.data-state=chamberState; aria.busy=coneTest.pending"
+        >
+          <span data-sf="mono text:xs text:accent font:semibold">ASYNC MODE: DROP · LOCKED CHAMBER</span>
+          <h2 data-sf="atelier-serif | m:0 text:2xl" data-sc-bind="text=chamberTempLabel">Ambient 22 °C</h2>
+          <progress data-sf="kiln-progress" max="100" data-sc-bind="attr.value=fireProgress"></progress>
+          <p data-sf="m:0 text:xs text:muted" data-sc-bind="text=coneTest.data"></p>
+
+          <div data-sf="row middle gap:2">
+            <button
+              type="button"
+              data-sf="atelier-btn clay sm"
+              data-sc-on="click->fireKiln"
+              data-sc-bind="aria.busy=coneTest.pending; attr.disabled=coneTest.pending"
+            >
+              Fire Witness Test
+            </button>
+            <button
+              type="button"
+              data-sf="atelier-btn bisque sm"
+              data-sc-on="click->abortKiln"
+              data-sc-bind="attr.disabled=!coneTest.pending"
+            >
+              Emergency Vent
+            </button>
+          </div>
+          <span data-sf="mono text:xs text:muted" data-sc-bind="text=fireStats"></span>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
